@@ -1,0 +1,16 @@
+[
+  {
+    "provider_simulated": true,
+    "valid_state": true,
+    "exchange_count": 1,
+    "pkce_nonce_and_state_checks": true,
+    "page_errors": []
+  },
+  {
+    "provider_simulated": true,
+    "valid_state": false,
+    "exchange_count": 0,
+    "pkce_nonce_and_state_checks": true,
+    "page_errors": []
+  }
+]

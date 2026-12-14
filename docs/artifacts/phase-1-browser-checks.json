@@ -1,0 +1,21 @@
+{
+  "url": "http://localhost:4173",
+  "checks": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 1100,
+      "status_text": "All services are ready",
+      "page_errors": [],
+      "horizontal_overflow": false
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "status_text": "All services are ready",
+      "page_errors": [],
+      "horizontal_overflow": false
+    }
+  ]
+}

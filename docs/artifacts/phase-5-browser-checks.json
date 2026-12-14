@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "animated",
+    "fps_observed": "53",
+    "voice_consent_and_simulated_transcript_to_real_playback": true,
+    "denied_and_unsupported_typed_fallback": true,
+    "privacy_delete_and_queue_clear": true,
+    "keyboard_dialog_focus": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  },
+  {
+    "mode": "reduced",
+    "fps_observed": "0",
+    "voice_consent_and_simulated_transcript_to_real_playback": true,
+    "denied_and_unsupported_typed_fallback": true,
+    "privacy_delete_and_queue_clear": true,
+    "keyboard_dialog_focus": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  },
+  {
+    "mode": "fallback",
+    "fps_observed": null,
+    "voice_consent_and_simulated_transcript_to_real_playback": true,
+    "denied_and_unsupported_typed_fallback": true,
+    "privacy_delete_and_queue_clear": true,
+    "keyboard_dialog_focus": true,
+    "horizontal_overflow": false,
+    "page_errors": []
+  }
+]

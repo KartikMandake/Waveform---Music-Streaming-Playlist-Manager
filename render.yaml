@@ -1,0 +1,99 @@
+# Neon Postgres and private AWS S3 are configured separately.
+# Paid plans must be explicitly approved before changing these selections.
+services:
+  - type: web
+    name: waveform-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    dockerCommand: python -m waveform.bootstrap
+    healthCheckPath: /healthz
+    envVars:
+      - key: WAVEFORM_ENVIRONMENT
+        value: production
+      - key: WAVEFORM_DATABASE_URL
+        sync: false
+      - key: WAVEFORM_REDIS_URL
+        fromService:
+          type: keyvalue
+          name: waveform-cache
+          property: connectionString
+      - key: WAVEFORM_AUTO_SEED
+        value: "false"
+      - key: WAVEFORM_WORKER_REQUIRED
+        value: "false"
+      - key: WAVEFORM_REDIS_REQUIRED
+        value: "false"
+      - key: WAVEFORM_API_ROOT_PATH
+        value: ""
+      - key: WAVEFORM_WEB_DIRECTORY
+        value: ""
+      - key: WAVEFORM_MEDIA_DELIVERY
+        value: presigned
+      - key: WAVEFORM_S3_REGION
+        sync: false
+      - key: WAVEFORM_S3_ENDPOINT_URL
+        value: ""
+      - key: WAVEFORM_S3_BUCKET
+        sync: false
+      - key: WAVEFORM_S3_ACCESS_KEY
+        sync: false
+      - key: WAVEFORM_S3_SECRET_KEY
+        sync: false
+      - key: WAVEFORM_JWT_SIGNING_KEY
+        generateValue: true
+      - key: WAVEFORM_MEDIA_SIGNING_KEY
+        generateValue: true
+      - key: WAVEFORM_PUBLIC_ORIGIN
+        sync: false
+      - key: WAVEFORM_FRONTEND_ORIGIN
+        sync: false
+      - key: WAVEFORM_API_PUBLIC_URL
+        sync: false
+      - key: WAVEFORM_CORS_ORIGINS
+        sync: false
+      - key: WAVEFORM_OIDC_ISSUER
+        value: https://accounts.google.com
+      - key: WAVEFORM_OIDC_CLIENT_ID
+        sync: false
+      - key: WAVEFORM_OIDC_CLIENT_SECRET
+        sync: false
+  - type: web
+    name: waveform-web
+    runtime: static
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --prefix apps/web && npm run build
+    staticPublishPath: ./apps/web/dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_BASE_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: microphone=(self), camera=(), geolocation=()
+  - type: keyvalue
+    name: waveform-cache
+    region: frankfurt
+    plan: free
+    maxmemoryPolicy: noeviction
+    ipAllowList: []

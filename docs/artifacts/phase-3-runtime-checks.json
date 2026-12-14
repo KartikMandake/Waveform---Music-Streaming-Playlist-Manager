@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "check": "email-only local login issues distinct identities",
+      "status": "passed"
+    },
+    {
+      "check": "private APIs reject missing or invalid sessions",
+      "status": "passed"
+    },
+    {
+      "check": "playlist creation and ordered track addition",
+      "status": "passed"
+    },
+    {
+      "check": "adding an existing playlist track does not duplicate it",
+      "status": "passed"
+    },
+    {
+      "check": "all playlist operations enforce ownership without leaking existence",
+      "status": "passed"
+    },
+    {
+      "check": "playlist reorder is atomic and preserves membership",
+      "status": "passed"
+    },
+    {
+      "check": "invalid playlist edits leave its order intact",
+      "status": "passed"
+    },
+    {
+      "check": "renamed playlist exposes ordered and shuffled queues",
+      "status": "passed"
+    },
+    {
+      "check": "track removal compacts playlist positions",
+      "status": "passed"
+    },
+    {
+      "check": "playlist deletion does not delete catalog media",
+      "status": "passed"
+    },
+    {
+      "check": "saved library toggles idempotently",
+      "status": "passed"
+    },
+    {
+      "check": "saved libraries are isolated",
+      "status": "passed"
+    },
+    {
+      "check": "saved tracks can be removed",
+      "status": "passed"
+    },
+    {
+      "check": "playback event batches are idempotent",
+      "status": "passed"
+    },
+    {
+      "check": "event IDs deduplicate across batches and changed payloads conflict",
+      "status": "passed"
+    },
+    {
+      "check": "append-only playback history remains scoped to its owner",
+      "status": "passed"
+    },
+    {
+      "check": "home aggregates saves, recents, resume positions and recommendations",
+      "status": "passed"
+    },
+    {
+      "check": "title and natural-language search use the catalog",
+      "status": "passed"
+    },
+    {
+      "check": "mood parsing validates consent and input and chooses desired calm",
+      "status": "passed"
+    },
+    {
+      "check": "Play Waveform returns a real filtered personalized queue",
+      "status": "passed"
+    },
+    {
+      "check": "recommendations expose exact score contributions and measured trace stages",
+      "status": "passed"
+    },
+    {
+      "check": "same user and mood reuse the recommendation cache",
+      "status": "passed"
+    },
+    {
+      "check": "library edits invalidate personalized recommendation cache",
+      "status": "passed"
+    },
+    {
+      "check": "new identities use the mood/popularity cold-start policy",
+      "status": "passed"
+    },
+    {
+      "check": "audio and AI preferences persist",
+      "status": "passed"
+    },
+    {
+      "check": "two seeded profiles produce different personalized recommendations",
+      "status": "passed"
+    },
+    {
+      "check": "AI endpoint rate limits are enforced",
+      "status": "passed"
+    },
+    {
+      "check": "Redis outage falls back to database ranking and local rate limits",
+      "status": "passed"
+    },
+    {
+      "check": "history commits while Redis is down",
+      "status": "passed"
+    },
+    {
+      "check": "home resumes the durable queue during Redis outage",
+      "status": "passed"
+    },
+    {
+      "check": "Redis and worker recover",
+      "status": "passed"
+    },
+    {
+      "check": "events accepted during outage are still idempotent",
+      "status": "passed"
+    },
+    {
+      "check": "stale Redis queue cannot overwrite newer database state",
+      "status": "passed"
+    }
+  ],
+  "queue_example": [
+    {
+      "title": "Still Water",
+      "score": 0.8112790192062217,
+      "why": "Similar to music you save"
+    },
+    {
+      "title": "After the Rain",
+      "score": 0.553713965660868,
+      "why": "A fresh sound for you"
+    },
+    {
+      "title": "Slow Bloom",
+      "score": 0.5257906058192999,
+      "why": "A fresh sound for you"
+    },
+    {
+      "title": "Paper Lanterns",
+      "score": 0.5096737648719567,
+      "why": "A fresh sound for you"
+    }
+  ],
+  "trace_example": {
+    "request_id": "227f4925f9a1189f82007ddafef14a8c",
+    "provider": "local_rules_embeddings",
+    "degraded": false,
+    "rate_limit": "redis",
+    "stt": {
+      "duration_ms": 0,
+      "source": "not_used"
+    },
+    "mood_parse_ms": 0.1,
+    "embedding_ms": 5.32,
+    "vector_search_ms": 13.35,
+    "rerank_ms": 0.22,
+    "cache": "miss",
+    "candidate_count": 4,
+    "cache_lookup_ms": 1.08,
+    "strategy": "personalized",
+    "queue_ms": 26.34,
+    "total_ms": 68.88
+  },
+  "profiles_differ": true
+}

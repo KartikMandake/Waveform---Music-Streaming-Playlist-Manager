@@ -1,0 +1,12 @@
+{
+  "separate_api_origin": true,
+  "individually_presigned_segments": true,
+  "private_storage": "isolated MinIO R2-compatible adapter test",
+  "cors_origin": "http://localhost:5193",
+  "segments_observed": 3,
+  "decoded_audio_and_nonzero_analyser": true,
+  "seek": true,
+  "presigned_artwork": true,
+  "page_errors": [],
+  "live_r2_test": false
+}

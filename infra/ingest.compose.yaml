@@ -1,0 +1,11 @@
+# Laptop-only operator task. No Render worker is created.
+services:
+  ingest:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+      target: worker
+    env_file:
+      - ../.env.cloud
+    command: [python, -m, waveform_worker.operator]
+    restart: "no"

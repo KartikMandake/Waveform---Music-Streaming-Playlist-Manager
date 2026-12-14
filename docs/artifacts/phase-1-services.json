@@ -1,0 +1,58 @@
+[
+  {
+    "Service": "api",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "waveform-api"
+  },
+  {
+    "Service": "minio",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "sha256:afac7237e9799c93d507866cb1fd5d2d7ab4b88df024cca14562d871916a21c2"
+  },
+  {
+    "Service": "minio-init",
+    "State": "exited",
+    "Health": "",
+    "ExitCode": 0,
+    "Image": "waveform-minio-init"
+  },
+  {
+    "Service": "nginx",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "nginx:1.28.1-alpine"
+  },
+  {
+    "Service": "postgres",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "pgvector/pgvector:0.8.1-pg16"
+  },
+  {
+    "Service": "redis",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "redis:7.4.2-bookworm"
+  },
+  {
+    "Service": "web",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "waveform-web"
+  },
+  {
+    "Service": "worker",
+    "State": "running",
+    "Health": "healthy",
+    "ExitCode": 0,
+    "Image": "waveform-worker"
+  }
+]

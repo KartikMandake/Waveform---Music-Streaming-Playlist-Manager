@@ -1,0 +1,11 @@
+{
+  "limit_mib": 512,
+  "peak_bytes": 180944896,
+  "peak_mib": 172.56,
+  "max_input_characters": 500,
+  "concurrent_clients": 4,
+  "requests": 9,
+  "oom_kills": 0,
+  "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+  "scope": "Local Docker cold/warm API with real Postgres/Redis/MinIO; not a Render load benchmark"
+}
