@@ -18,7 +18,7 @@ def main():
         raise SystemExit(1)
     assert all(service['type'] != 'worker' for service in data['services'])
     assert all(service.get('plan', 'free') == 'free' for service in data['services'])
-    assert all(database['plan'] == 'free' for database in data['databases'])
+    assert not data.get('databases'), 'PostgreSQL is supplied by Neon, not provisioned on Render'
     assert all(service.get('autoDeployTrigger') == 'off' for service in data['services'] if service['type']=='web')
     print('PASS Render Blueprint schema; no hosted worker or paid plans; auto-deploy off')
 

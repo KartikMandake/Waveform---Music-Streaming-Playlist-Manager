@@ -20,7 +20,7 @@ Stop with **Ctrl+C**, or `docker compose down` after running detached. Named vol
 
 Optional settings are listed in [.env.example](.env.example). For another port in PowerShell, set `$env:WAVEFORM_PORT=4174` before starting Compose. Example credentials are local-only defaults.
 
-**Hosting:** local PostgreSQL has no hosting subscription. The approved cloud target is Render static/API/Postgres/Key Value plus private Cloudflare R2, with laptop-only ingestion. The default Blueprint is a temporary free demo; Render's free database expires after 30 days. No cloud service has been created. See [deployment setup and rollback](docs/deployment.md) and [audited costs](docs/deployment-plan.md) before provisioning.
+**Hosting:** local PostgreSQL has no hosting subscription. The approved cloud target is Render static/API/Key Value, Neon Postgres and private Cloudflare R2, with laptop-only ingestion. The Blueprint selects free Render resources; Neon Free has monthly compute, storage and transfer limits. No cloud service has been created. See [deployment setup and rollback](docs/deployment.md) and [audited costs](docs/deployment-plan.md) before provisioning.
 
 ## Repository
 

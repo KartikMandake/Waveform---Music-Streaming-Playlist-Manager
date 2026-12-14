@@ -10,7 +10,7 @@ flowchart LR
     Listener --> API[Render Docker API]
     Listener --> Identity[Google or RS256 OIDC provider]
     API --> Identity
-    API --> DB[(Render Postgres and pgvector)]
+    API --> DB[(Neon Postgres and pgvector)]
     API --> Cache[(Render Key Value)]
     API --> R2[(Private Cloudflare R2)]
     Listener -->|Expiring signed segment URLs| R2

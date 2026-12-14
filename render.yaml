@@ -1,4 +1,4 @@
-# Temporary free demo: Render's free Postgres expires after 30 days.
+# Neon Postgres is configured separately using a direct TLS connection URL.
 # Paid plans must be explicitly approved before changing these selections.
 services:
   - type: web
@@ -16,9 +16,7 @@ services:
       - key: WAVEFORM_ENVIRONMENT
         value: production
       - key: WAVEFORM_DATABASE_URL
-        fromDatabase:
-          name: waveform-db
-          property: connectionString
+        sync: false
       - key: WAVEFORM_REDIS_URL
         fromService:
           type: keyvalue
@@ -98,10 +96,4 @@ services:
     region: frankfurt
     plan: free
     maxmemoryPolicy: noeviction
-    ipAllowList: []
-databases:
-  - name: waveform-db
-    plan: free
-    region: frankfurt
-    postgresMajorVersion: "16"
     ipAllowList: []

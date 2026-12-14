@@ -29,7 +29,9 @@ async def check_dependencies(resources: Resources) -> dict[str, dict[str, str]]:
 
     async def probe(name, callback):
         try:
-            detail = await asyncio.wait_for(callback(), timeout=4)
+            # Neon can need a cold compute resume before accepting a connection.
+            timeout = 12 if name == 'postgres' and resources.settings.environment != 'local' else 4
+            detail = await asyncio.wait_for(callback(), timeout=timeout)
             return name, {"status": "ok", "detail": detail}
         except Exception:
             if (name=="worker" and not resources.settings.worker_required) or (name=="redis" and not resources.settings.redis_required):

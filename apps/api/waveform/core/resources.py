@@ -17,7 +17,7 @@ class Resources:
         self.tracer = self.telemetry.get_tracer("waveform")
         self.database = database_engine(
             settings.database_url.get_secret_value(), pool_pre_ping=True, pool_size=3, max_overflow=2,
-            connect_args={"timeout": 2},
+            connect_args={"timeout": 2 if settings.environment == 'local' else 10},
         )
         trace_database(self.database,self.tracer)
         self.redis = TracedRedis(connection_pool=ConnectionPool.from_url(

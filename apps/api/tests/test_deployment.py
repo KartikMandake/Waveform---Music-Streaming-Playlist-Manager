@@ -115,6 +115,21 @@ def test_provider_database_url_normalizes_driver_and_requires_verified_tls():
     assert 'sslmode' not in engine.url.query
 
 
+def test_neon_default_url_uses_verified_tls_without_libpq_only_options():
+    engine = database_engine('postgresql://user:password@ep-demo.eu-central-1.aws.neon.tech/database?sslmode=require&channel_binding=require')
+    assert engine.url.query == {'ssl': 'verify-full'}
+    # Exercise the dialect conversion so unsupported asyncpg kwargs cannot hide
+    # behind an engine that is only constructed, never connected.
+    _, options = engine.dialect.create_connect_args(engine.url)
+    assert options['ssl'] == 'verify-full'
+    assert 'channel_binding' not in options
+
+
+def test_neon_pooler_is_rejected_before_session_lock_migrations():
+    with pytest.raises(ValueError, match='direct Neon'):
+        database_engine('postgresql://user:password@ep-demo-pooler.eu-central-1.aws.neon.tech/database?sslmode=require')
+
+
 def test_playback_metadata_cannot_persist_raw_mood_text_or_unbounded_values():
     from waveform.history.router import PlaybackEvent
     assert PlaybackEvent(track_id=uuid4(), event_type='play', mood_context={'energy':.5}).mood_context == {'energy':.5}

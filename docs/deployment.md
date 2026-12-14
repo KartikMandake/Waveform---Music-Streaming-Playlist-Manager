@@ -1,6 +1,6 @@
 # Deploy Waveform to Render
 
-The approved deployment architecture is a Render static frontend, Docker API, PostgreSQL/pgvector, Key Value and private Cloudflare R2. The worker runs only on your laptop. The default Blueprint selects free compute/datastores. **Free Render Postgres expires after 30 days and has no backups.** This is a temporary demo configuration, not durable production hosting. No paid resource is approved or automatically selected.
+The approved deployment architecture is a Render static frontend and Docker API, Neon PostgreSQL/pgvector, Render Key Value and private Cloudflare R2. Google OpenID Connect provides public sign-in. The worker runs only on your laptop. The Blueprint selects free Render resources and accepts an external Neon URL; it does not create a Render database. No paid resource is approved or automatically selected.
 
 ## Local use stays unchanged
 
@@ -14,9 +14,12 @@ The browser uses a random state, nonce and S256 PKCE verifier in sessionStorage.
 
 [Google OIDC setup](https://developers.google.com/identity/openid-connect/openid-connect).
 
+For assisted provisioning, put `RENDER_API_KEY`, `WAVEFORM_DATABASE_URL` (Neon direct), `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `WAVEFORM_OIDC_CLIENT_ID` and `WAVEFORM_OIDC_CLIENT_SECRET` in ignored `.env.deploy`. This is an operator input file, not a frontend/build environment. Never paste credentials into chat or commit them. Cloudflare's management API token is separate from the S3 access-key pair used by the application. Scope management access to the intended R2 account; use bucket-scoped object credentials for runtime and ingestion. If R2 enrollment requests billing activation, obtain approval before enabling it.
+
+
 ## 2. Create private R2 storage
 
-Create a Standard-class R2 bucket. Keep public bucket access disabled. Create a bucket-scoped Object Read credential for API serving and a separate read/write credential for laptop ingestion. Put actual keys only into Render secrets and ignored `.env.cloud`. Use the S3 endpoint `https://ACCOUNT_ID.r2.cloudflarestorage.com` and region `auto`.
+Create a Standard-class R2 bucket. Keep public bucket access disabled. Create a bucket-scoped Object Read credential for API serving and a separate read/write credential for laptop ingestion. Put actual keys only into Render secrets and ignored `.env.cloud`. Client IP filtering is optional: remove an empty Allow rule rather than entering a guessed CIDR. Leave the serving credential unfiltered because listeners fetch presigned objects directly. A separate laptop-only ingest credential can be restricted to your public IPv4 `/32` if desired. Never use a LAN IP for a public-IP filter. [Cloudflare token restrictions](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/). Use the S3 endpoint `https://ACCOUNT_ID.r2.cloudflarestorage.com` and region `auto`.
 
 Set the bucket's CORS policy, replacing the origin with the exact frontend origin, without a trailing slash:
 
@@ -34,9 +37,16 @@ Set the bucket's CORS policy, replacing the origin with the exact frontend origi
 
 The API signs master and variant playlist capabilities and rewrites each segment to a separate short-lived R2 presigned GET. Artwork also uses presigned GETs. The bucket remains private; signed URLs are bearer capabilities and must not enter logs, issue bodies or screenshots. The frontend audio element uses `crossOrigin="anonymous"` so decoded native-HLS audio can reach the Web Audio analyser. Expired media triggers fresh stream acquisition. R2 signatures use the S3 API hostname, not a custom domain. [Signed URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/), [CORS](https://developers.cloudflare.com/r2/buckets/cors/).
 
-## 3. Configure the Render Blueprint
+## 3. Configure Neon and the Render Blueprint
 
-Create a Blueprint from `render.yaml` after the code is committed to the repository. Review the resource selections before applying: API `free`, Postgres `free`, Key Value `free`, static site. No cloud worker is defined. All resources use Frankfurt; change all region fields together before creation if needed.
+Create or select a **Free** Neon project near Render Frankfurt, using PostgreSQL 16. In Neon Connect, turn **Connection pooling off** and copy the direct URL into ignored `.env.deploy` as `WAVEFORM_DATABASE_URL`; use the same URL in Render and `.env.cloud`. The hostname must not contain `-pooler`. Startup migrations and ingestion use session advisory locks, which transaction pooling cannot preserve. The API uses a small application-side pool (three connections plus two overflow).
+
+The database owner must be allowed to create `vector`; the initial Alembic migration enables it. Neon supports [pgvector](https://neon.com/docs/extensions/pgvector). Use a separate empty database for first deployment; never point migrations at unrelated application data. No automatic import from local PostgreSQL or MongoDB is performed.
+
+The default Neon URL includes `sslmode=require&channel_binding=require`. Our asyncpg adapter converts this to `ssl=verify-full`, checking the certificate and hostname, because asyncpg does not accept libpq's channel-binding option. This is Neon's documented alternative; local Compose URLs remain unchanged. [TLS guidance](https://neon.com/docs/connect/connect-securely), [direct connections and locks](https://neon.com/docs/connect/connection-pooling).
+
+
+Create a Blueprint from `render.yaml` after the code is committed to the repository. Review the resource selections before applying: API `free`, Key Value `free`, static site; Neon is configured separately. No cloud worker is defined. Render resources use Frankfurt; choose a nearby Neon region to reduce latency.
 
 Render assigns unique service hostnames; use the actual assigned origins, not the display names. Fill the Blueprint's `sync: false` variables. If origins are not available until the first creation, set the final values and redeploy before expecting usable sign-in/media. Public configuration validates HTTPS origins, identity settings and exact CORS; syntactically valid placeholder domains still need replacement, which live smoke checks must verify.
 
@@ -45,7 +55,7 @@ API settings:
 | Variable | Value |
 | --- | --- |
 | `WAVEFORM_ENVIRONMENT` | `production` |
-| `WAVEFORM_DATABASE_URL` | Blueprint's internal database connection string |
+| `WAVEFORM_DATABASE_URL` | Neon direct connection URL with verified TLS |
 | `WAVEFORM_REDIS_URL` | Blueprint's internal Key Value URL |
 | `WAVEFORM_API_PUBLIC_URL` | `https://YOUR-API.onrender.com` |
 | `WAVEFORM_API_ROOT_PATH` | Empty string; API routes are rooted at `/` on Render |
@@ -62,15 +72,15 @@ API settings:
 
 Set frontend `VITE_API_BASE_URL=https://YOUR-API.onrender.com` at build time. This is public configuration; never prefix secrets with `VITE_`. SPA `/* → /index.html` handles refreshes of Search, Library, playlist and auth callback routes. It does not introduce an architecture page.
 
-The API listens on Render's `$PORT`, and `/healthz` is the platform liveness check. `/readyz` checks PostgreSQL/vector and private storage; optional Redis/worker status is reported explicitly. Cache loss does not erase database-owned history, saves, playlists or queues. Authentication and AI rate limits stay enabled, with a bounded per-process fallback during Redis failure. External network access for datastores starts disabled.
+The API listens on Render's `$PORT`, and `/healthz` is the platform liveness check. `/readyz` checks PostgreSQL/vector and private storage; optional Redis/worker status is reported explicitly. Cache loss does not erase database-owned history, saves, playlists or queues. Authentication and AI rate limits stay enabled, with a bounded per-process fallback during Redis failure. External access to Render Key Value starts disabled; Neon uses its authenticated TLS endpoint. Neon IP allowlisting is plan-dependent and is not a prerequisite for this Free setup.
 
 ## 4. Migrations and first ingestion
 
 The free-tier default runs Alembic in `python -m waveform.bootstrap` before binding the HTTP port. The migration environment obtains a session-scoped PostgreSQL advisory lock, waits at most 60 seconds for competing deploys, and fails the deploy if migration fails. Do not run migrations during Docker builds. The existing initial migration enables `vector`; validate the provider extension supports the configured HNSW features.
 
-If a paid API is explicitly approved later, set its pre-deploy command to `python -m alembic -c /app/apps/api/alembic.ini upgrade head`. The locked startup check is then a no-op when already current. Pre-deploy commands are not available on free web instances. Use additive, backwards-compatible schema changes while the previous API version can still serve traffic. [Render deployment lifecycle](https://render.com/docs/deploys), [vector support](https://render.com/docs/postgresql-extensions).
+If a paid API is explicitly approved later, set its pre-deploy command to `python -m alembic -c /app/apps/api/alembic.ini upgrade head`. The locked startup check is then a no-op when already current. Pre-deploy commands are not available on free web instances. Use additive, backwards-compatible schema changes while the previous API version can still serve traffic. [Render deployment lifecycle](https://render.com/docs/deploys), [Neon vector support](https://neon.com/docs/extensions/pgvector).
 
-For ingestion, add **only your laptop's current public IP /32** to the Postgres and Key Value external connection allowlists. Use their external TLS URLs in ignored `.env.cloud`, along with the same cloud application settings from `.env.example` and the ingest read/write R2 credential. `sslmode=require` in a provider PostgreSQL URL is normalized to verified TLS; `rediss://` enables queue TLS. Never open access to all IPs for convenience.
+For ingestion, add **only your laptop's current public IP /32** to the Render Key Value external connection allowlist. Put its external `rediss://` URL and the Neon direct TLS URL in ignored `.env.cloud`, along with the same cloud application settings from `.env.example` and the ingest read/write R2 credential. Neon Free does not require purchasing IP allowlisting; if you already use a tier with allowlisting, include the laptop and Render service outbound ranges. Never open Render Key Value to all IPs for convenience.
 
 The single ingest/seed command builds or reuses the laptop image and runs the bounded operator task:
 
@@ -111,16 +121,16 @@ Install Python Playwright and Chrome first if using `--browser`. The script chec
 
 Run `python scripts/check_api_memory.py` with the local stack ready to measure the actual API image in a disposable 512 MiB container. It exercises cold/warm maximum-length mood input with four concurrent clients and records cgroup peak/OOM data in `docs/artifacts/phase-5-memory-check.json`. ONNX weights and embedding version are unchanged unless a representation migration is explicitly planned.
 
-Before a demo: confirm the database has not expired; verify R2 objects/CORS; confirm OAuth redirect/test-user registration; renew the test session; warm the free API; verify twelve ready tracks; run live smoke/browser playback; check rate-limit behavior and recent error logs; save deployment IDs and tested SHA. Test denied/unsupported speech and OS reduced motion separately.
+Before a demo: check Neon compute/storage/transfer allowances; verify R2 objects/CORS; confirm OAuth redirect/test-user registration; renew the test session; warm the free API; verify twelve ready tracks; run live smoke/browser playback; check rate-limit behavior and recent error logs; save deployment IDs and tested SHA. Test denied/unsupported speech and OS reduced motion separately.
 
 ## Rollback and recovery
 
-Redeploy the last known-good API commit, then its compatible frontend commit, using the dashboard or exact-commit hooks. Verify `/healthz`, `/readyz`, login and playback again. Do not downgrade the database automatically: rolling back app code does not restore database state. Avoid destructive migrations; take a logical backup before schema/data changes and validate restoration into a separate database before relying on it. Free Postgres provides no managed backups, so an operator must export data if keeping it matters. Never remove volumes, buckets or database rows as part of routine deployment.
+Redeploy the last known-good API commit, then its compatible frontend commit, using the dashboard or exact-commit hooks. Verify `/healthz`, `/readyz`, login and playback again. Do not downgrade the database automatically: rolling back app code does not restore database state. Avoid destructive migrations; take a logical backup before schema/data changes and validate restoration into a separate database before relying on it. Neon Free has limited restore history; keep a logical export and validate restoration separately before relying on recovery. Use a direct connection for pg_dump/pg_restore. Never remove volumes, buckets or database rows as part of routine deployment.
 
 After Redis is emptied, serving falls back to authoritative PostgreSQL. Rerun the laptop ingestion command if broker jobs were lost; object checks and deterministic IDs prevent duplicate catalog records. If R2 objects are missing, the same operator command repairs them. An intentionally stopped laptop worker does not make the serving API unhealthy.
 
 ## Costs and known limits
 
-As checked 2026-12-14: the free database expires after 30 days; free API sleeps after 15 idle minutes and shares 750 instance-hours/month. Free Key Value is volatile (25 MB/50 connections). Hobby includes 5 GB outbound and 500 pipeline minutes; overage is billed. R2 Standard includes 10 GB-month, 1M Class A and 10M Class B operations, with no egress fee. R2's documented storage price transition begins January 2027. See [the audited cost table](deployment-plan.md) and current [Render](https://render.com/pricing), [free-tier](https://render.com/docs/free) and [R2](https://developers.cloudflare.com/r2/pricing/) documentation before provisioning.
+As checked 2026-12-14: Neon Free includes 1 GB storage, 100 CU-hours and 5 GB public transfer per project monthly, and suspends compute after five idle minutes; free API sleeps after 15 idle minutes and shares 750 instance-hours/month. Free Key Value is volatile (25 MB/50 connections). Hobby includes 5 GB outbound and 500 pipeline minutes; overage is billed. R2 Standard includes 10 GB-month, 1M Class A and 10M Class B operations, with no egress fee. R2's documented storage price transition begins January 2027. See [the audited cost table](deployment-plan.md) and current [Render](https://render.com/pricing), [free-tier](https://render.com/docs/free) and [R2](https://developers.cloudflare.com/r2/pricing/) documentation before provisioning.
 
-A continuing paid database starts at $6/month compute plus $0.30/GB-month storage. A paid 512 MB API adds $7/month; paid 256 MB Key Value adds $10/month. All paid changes require separate approval. Identity-provider paid features, domains and AI-provider keys are optional and unprovisioned. Browser speech may use a vendor service and is not guaranteed offline. Twelve synthetic tracks and local memory checks do not establish production capacity. Render's free API CPU can make cold inference slower than local Docker. No cloud deployment is complete until its actual origins, accounts, secrets and live smoke results are recorded.
+Neon Free costs $0 within its allowances. Optional Neon Launch is usage-based at $0.106/CU-hour plus $0.35/GB-month storage; it has no fixed monthly total. A continuously active 0.25 CU compute for 730 hours with 1 GB storage is about $19.70/month before transfer, restore-history or other charges. [Neon plans](https://neon.com/docs/introduction/plans). A paid 512 MB API adds $7/month; paid 256 MB Key Value adds $10/month. All paid changes require separate approval. Identity-provider paid features, domains and AI-provider keys are optional and unprovisioned. Browser speech may use a vendor service and is not guaranteed offline. Twelve synthetic tracks and local memory checks do not establish production capacity. Render's free API CPU can make cold inference slower than local Docker. No cloud deployment is complete until its actual origins, accounts, secrets and live smoke results are recorded.

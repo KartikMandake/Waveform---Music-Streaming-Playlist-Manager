@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-14. Status: implementation approved by the user's “proceed”; temporary free configuration selected pending any explicit paid-tier approval. Deployment code is being validated; no cloud resources created, no deployment triggered, no cloud data deleted. The audit table below describes the pre-implementation findings. Product name remains Waveform. The supplied reference calls it Aura, while `/aura/play` remains the existing API contract. The shared ChatGPT URL returned no readable content; this plan uses the pasted requirements.
 
-This request supersedes the earlier Neon/single-origin hosting preference with a Render static frontend, separate Render API, Render Postgres, Render Key Value and private Cloudflare R2. Local Compose with MinIO remains supported. No Kubernetes, Jenkins, hosted ingestion worker, or listener architecture/concept pages are planned. SPA rewrites cover existing routes without introducing an architecture page.
+Latest user decision: use Neon Postgres and Google OIDC. This overrides the original Render Postgres requirement. The current topology is a Render static frontend, separate Render API, Neon Postgres, Render Key Value and private Cloudflare R2. Local Compose with MinIO remains supported. No Kubernetes, Jenkins, hosted ingestion worker, or listener architecture/concept pages are planned. SPA rewrites cover existing routes without introducing an architecture page.
 
 ## What will not work unchanged
 
@@ -35,7 +35,8 @@ USD per month before tax, checked against current official documentation. Usage 
 | --- | --- | --- |
 | Render workspace/static frontend | Hobby/static hosting has no base fee | Pro workspace is unnecessary for this plan. |
 | Render API | Free 512 MB; sleeps after 15 idle minutes, shared 750 instance-hours/month | 512 MB compute: $7/month. |
-| Render Postgres | 1 GB, expires after 30 days; no backups | Smallest paid compute: $6/month plus $0.30/GB-month storage; 1 GB gives $6.30/month. |
+| Render Postgres (unselected alternative) | 1 GB, expires after 30 days; no backups | Smallest paid compute: $6/month plus $0.30/GB-month storage; 1 GB gives $6.30/month. |
+| Neon Postgres (selected) | 1 GB, 100 CU-hours and 5 GB public transfer per project/month | Optional Launch: $0.106/CU-hour plus $0.35/GB-month; usage-based, no fixed monthly total. |
 | Render Key Value | 25 MB, 50 connections, loses state on restart | 256 MB persistent instance: $10/month, optional. |
 | R2 Standard | 10 GB-month, 1M Class A, 10M Class B operations included monthly; no egress fee | Overage: Class A $4.50/million, Class B $0.36/million. Storage transition described below. |
 | GitHub Actions | Depends on repository visibility/account allowance | No paid runner or add-on is planned; verify included private-repo usage before enabling. |
@@ -45,7 +46,7 @@ Render Hobby includes 5 GB outbound bandwidth/month, then $0.15/GB, and 500 pipe
 
 R2 documents a Standard storage increase: subscriptions begun before 2027-01-01 retain $0.015/GB-month until 2027-03-15; new subscriptions from 2027-01-01 use $0.0185/GB-month immediately. Existing pay-as-you-go subscriptions switch on 2027-03-15. Free allowances remain material for this small catalog. Use Standard storage, not Infrequent Access. [R2 pricing](https://developers.cloudflare.com/r2/pricing/).
 
-Options: a temporary all-free demo can fit within allowances but its Render database expires in 30 days. A continuing low-cost demo with free API and free Key Value starts at **$6.30/month** for a 1 GB paid database. A 512 MB paid API plus that database and free Key Value starts at **$13.30/month**. Adding paid Key Value makes **$23.30/month**. These totals exclude usage overages, tax, domain and optional auth charges. No paid option is authorized yet. [Free-service limits](https://render.com/docs/free).
+Selected setup: Neon Free plus free Render API/Key Value/static hosting can have a $0 base monthly cost within all allowances. Optional paid 512 MB Render API adds $7/month; paid Key Value adds $10/month. Optional Neon Launch at 0.25 CU continuously for 730 hours plus 1 GB storage is about $19.70/month, before transfer, restore history and other usage. No paid option is authorized. Neon Free suspends after five idle minutes and is constrained by monthly compute allowances; continuous activity can exhaust them. [Neon plans](https://neon.com/docs/introduction/plans), [Render free limits](https://render.com/docs/free).
 
 ## Implementation sequence after approval
 
@@ -53,7 +54,7 @@ Options: a temporary all-free demo can fit within allowances but its Render data
 2. Add the static-site API-origin setting, absolute media URLs, route refresh rewrite, strict CORS and cross-origin audio support. Preserve local `/api` proxy defaults.
 3. Implement verified cloud sign-in, ownership checks and the matching browser flow. A live smoke login must use a dedicated test identity/approved flow, never a public backdoor or email-only cloud mode.
 4. Add R2 mode: private bucket, API-scoped signed playlists and independently expiring segment/artwork presigned URLs. Configure exact frontend-origin GET/HEAD CORS, Range request header and exposed range/length headers. Test missing/tampered/expired capabilities and full HLS decode. R2 presigned URLs use its S3 API hostname, not a custom domain. [R2 signed URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/), [CORS](https://developers.cloudflare.com/r2/buckets/cors/).
-5. Add locked migrations, TLS URL normalization, explicit no-worker serving settings and durable recovery from cache/queue loss. Verify Render's installed vector extension. [Extensions](https://render.com/docs/postgresql-extensions), [Key Value networking](https://render.com/docs/key-value), [paid pre-deploy support](https://render.com/docs/deploys).
+5. Add locked migrations, TLS URL normalization, explicit no-worker serving settings and durable recovery from cache/queue loss. Verify Neon's installed vector extension. [Extensions](https://neon.com/docs/extensions/pgvector), [Key Value networking](https://render.com/docs/key-value), [paid pre-deploy support](https://render.com/docs/deploys).
 6. Add the laptop operator wrapper. Intended single command: `docker compose --env-file .env.cloud -f infra/ingest.compose.yaml run --rm ingest`. It will use external TLS database/queue endpoints and R2 credentials from an ignored file, run a local ingestion consumer, verify objects/vectors, and stop. It will not deploy a worker to Render.
 7. Measure the 512 MB container under load. Record actual model warm-up, peak memory and failures. Retain ONNX/version if it fits; do not silently change vectors.
 8. Deliver `render.yaml`, `.github/workflows/deploy.yml`, `.env.example` additions, `docs/deployment.md` and a live smoke-test script. PR and main jobs lint, test and build the API image; main deploys only after success, pinned to the checked commit. Disable native auto-deploy, poll both deployments and verify deployed version. Keep hook URLs secret. [Deploy hooks](https://render.com/docs/deploy-hooks).
@@ -64,9 +65,9 @@ Options: a temporary all-free demo can fit within allowances but its Render data
 
 Frontend public build configuration: `VITE_API_BASE_URL`, plus public identity-client configuration if needed. Never put database, R2 or signing secrets in a `VITE_` variable.
 
-API private configuration: environment, internal TLS-compatible database URL, Redis URL, R2 endpoint/region/bucket/access key/secret, independent JWT and media signing keys, API/public/frontend origins, exact CORS allowlist, identity-provider issuer/client ID/secret as required, `AUTO_SEED=false`, `WORKER_REQUIRED=false`, explicit Redis fallback policy, model directory and optional OTLP/Gemini configuration. Keep inference local by default.
+API private configuration: environment, Neon direct verified-TLS database URL, Redis URL, R2 endpoint/region/bucket/access key/secret, independent JWT and media signing keys, API/public/frontend origins, exact CORS allowlist, identity-provider issuer/client ID/secret as required, `AUTO_SEED=false`, `WORKER_REQUIRED=false`, explicit Redis fallback policy, model directory and optional OTLP/Gemini configuration. Keep inference local by default.
 
-GitHub: secret API and frontend deploy hooks; Render API key/service IDs only if needed for deployment polling; dedicated smoke-test credentials/session configuration for the approved identity provider. Store public frontend/API origins as variables. Laptop: a separate ignored `.env.cloud` with external database and TLS Key Value URLs plus ingest-scoped R2 credentials. Restrict external datastore ingress to the laptop's IP; do not allow all IPs by default.
+GitHub: secret API and frontend deploy hooks; Render API key/service IDs only if needed for deployment polling; dedicated smoke-test credentials/session configuration for the approved identity provider. Store public frontend/API origins as variables. Laptop: a separate ignored `.env.cloud` with external database and TLS Key Value URLs plus ingest-scoped R2 credentials. Restrict Render Key Value external ingress to the laptop's public IP. Neon Free uses authenticated verified TLS; its optional IP Allow feature requires Scale and is not provisioned.
 
 ## Approval record and remaining access
 
