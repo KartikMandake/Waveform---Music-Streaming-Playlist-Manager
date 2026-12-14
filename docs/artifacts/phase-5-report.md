@@ -36,6 +36,8 @@ Render native auto-deploy is disabled in the Blueprint. GitHub Actions checks li
 
 The exact installed Linux image audit reports zero known advisories across 70 runtime packages (`phase-5-python-audit.json`). PyJWT, FastAPI/Starlette, React Router and frontend tooling were upgraded to address the audit findings. The final rebuilt-container regression completed successfully. Remaining warnings are the inherited frontend Fast Refresh notices, the lazy HLS chunk-size notice, and upstream FastAPI/TestClient deprecation notices; none failed a check.
 
+Audio activation is primed synchronously from user-initiated track, playlist and mood playback before asynchronous loading. This follows browser autoplay policy for the Web Audio context. Regression checks require a running single context and actual nonzero analyser samples, with a bounded readiness wait instead of a fixed sampling delay.
+
 Screenshots: `phase-5-animated.png`, `phase-5-reduced.png`, `phase-5-fallback.png`. Browser speech and identity-provider callbacks are simulated in automated boundary tests; actual API/media remain real. A person's microphone, live Google consent/MFA and cloud R2 delivery have not been represented as tested without credentials.
 
 ## Remaining environment gates

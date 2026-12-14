@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ListMusic, Pause, Play, SkipBack, SkipForward, Volume2, X } from 'lucide-react';
 import type Hls from 'hls.js';
 import { api, useSession } from './api';
-import { activateAudio, releaseAudio, usePlayer } from './player';
+import { activateAudio, bindAudio, releaseAudio, usePlayer } from './player';
 import { flushEvents, playbackEvent } from './events';
 import { time } from './types';
 
@@ -26,7 +26,7 @@ export default function PlayerBar() {
   const started = useRef(false);
   const ended = useRef(false);
   const lastCheckpoint = useRef(0);
-  useEffect(() => () => releaseAudio(), []);
+  useEffect(() => { bindAudio(audio.current); return () => releaseAudio(); }, []);
   useEffect(() => { if (!session) usePlayer.getState().reset(); }, [session]);
 
   useEffect(() => {

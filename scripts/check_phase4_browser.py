@@ -89,9 +89,9 @@ def main():
                 page.get_by_role('checkbox').check()
                 page.get_by_role('button', name='Play Waveform', exact=True).click()
                 page.wait_for_function("document.querySelector('audio').currentTime>.3 && !document.querySelector('audio').paused")
-                page.wait_for_timeout(1000)
-                graph = page.evaluate('''()=>{const graph=window.audioGraphs;const analyser=graph.analysers[0];const bins=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(bins);return {contexts:graph.contexts,sources:graph.sources,fftSize:analyser.fftSize,nonzero:bins.some(value=>value>0)}}''')
-                assert graph == {'contexts': 1, 'sources': 1, 'fftSize': 2048, 'nonzero': True}, graph
+                page.wait_for_function('''()=>{const analyser=window.audioGraphs.analysers[0];if(!analyser)return false;const bins=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(bins);return analyser.context.state==='running' && bins.some(value=>value>0)}''', timeout=10000)
+                graph = page.evaluate('''()=>{const graph=window.audioGraphs;const analyser=graph.analysers[0];const bins=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(bins);return {contexts:graph.contexts,sources:graph.sources,fftSize:analyser.fftSize,contextState:analyser.context.state,nonzero:bins.some(value=>value>0)}}''')
+                assert graph == {'contexts': 1, 'sources': 1, 'fftSize': 2048, 'contextState':'running', 'nonzero': True}, graph
                 # Offline playback events stay queued and drain after reconnect.
                 context.set_offline(True)
                 page.get_by_role('button', name='Pause', exact=True).click()

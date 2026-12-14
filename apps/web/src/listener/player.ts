@@ -5,7 +5,10 @@ export const usePlayer = create<{
   start: (queue: Track[], index?: number, resume?: number) => void; reset: () => void;
 }>(set => ({
   queue: [], index: 0, revision: 0, playing: false, autoplay: false, position: 0, duration: 0, volume: .7,
-  start: (queue, index = 0, resume = 0) => set(state => ({ queue, index, position: resume, autoplay: true, revision: state.revision + 1 })),
+  start: (queue, index = 0, resume = 0) => {
+    primeAudio();
+    set(state => ({ queue, index, position: resume, autoplay: true, revision: state.revision + 1 }));
+  },
   reset: () => set(state => ({ queue: [], index: 0, playing: false, autoplay: false, position: 0, revision: state.revision + 1 })),
 }));
 
@@ -13,6 +16,9 @@ let context: AudioContext | undefined;
 let analyser: AnalyserNode | undefined;
 let source: MediaElementAudioSourceNode | undefined;
 let frequencies: Uint8Array | undefined;
+let attachedElement: HTMLAudioElement | null = null;
+export function bindAudio(element: HTMLAudioElement | null) { attachedElement = element; }
+export function primeAudio() { if (attachedElement) activateAudio(attachedElement); }
 export function activateAudio(element: HTMLAudioElement) {
   if (!context) {
     context = new AudioContext();
@@ -37,4 +43,5 @@ export function bandEnergy() {
 export function releaseAudio() {
   source?.disconnect(); analyser?.disconnect(); void context?.close();
   source = undefined; analyser = undefined; context = undefined; frequencies = undefined;
+  attachedElement = null;
 }
