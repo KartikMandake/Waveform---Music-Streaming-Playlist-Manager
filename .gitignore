@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.sample
+!.env.example
+*.log
+backend/tmp/
+/realtime-spotify-clone-master.zip
+/realtime-spotify-clone-master/
