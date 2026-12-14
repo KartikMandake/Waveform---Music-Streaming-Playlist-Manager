@@ -1,0 +1,15 @@
+fastapi==0.168.0
+starlette==1.10.0
+uvicorn[standard]==0.34.2
+pydantic-settings==2.9.1
+SQLAlchemy==2.0.41
+asyncpg==0.30.0
+alembic==1.16.1
+pgvector==0.4.1
+redis==5.2.1
+arq==0.26.3
+boto3==1.42.60
+httpx==0.28.1
+PyJWT[crypto]==2.15.0
+opentelemetry-sdk==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1

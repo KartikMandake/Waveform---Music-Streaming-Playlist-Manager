@@ -1,0 +1,42 @@
+[
+  {
+    "viewport": "desktop",
+    "playlist_crud_order_play_shuffle": true,
+    "library_and_search": true,
+    "typed_mood_consent": true,
+    "preferences": true,
+    "playback_seek_navigation": true,
+    "audio_graph": {
+      "contexts": 1,
+      "sources": 1,
+      "fftSize": 2048,
+      "nonzero": true
+    },
+    "offline_events_recovered": true,
+    "largest_event_batch": 6,
+    "immutable_retry_payloads": true,
+    "profile_switch": true,
+    "page_errors": [],
+    "horizontal_overflow": false
+  },
+  {
+    "viewport": "mobile",
+    "playlist_crud_order_play_shuffle": true,
+    "library_and_search": true,
+    "typed_mood_consent": true,
+    "preferences": true,
+    "playback_seek_navigation": true,
+    "audio_graph": {
+      "contexts": 1,
+      "sources": 1,
+      "fftSize": 2048,
+      "nonzero": true
+    },
+    "offline_events_recovered": true,
+    "largest_event_batch": 5,
+    "immutable_retry_payloads": true,
+    "profile_switch": true,
+    "page_errors": [],
+    "horizontal_overflow": false
+  }
+]

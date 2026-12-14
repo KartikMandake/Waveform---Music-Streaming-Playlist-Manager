@@ -1,0 +1,156 @@
+x-app-environment: &app-environment
+  WAVEFORM_ENVIRONMENT: local
+  WAVEFORM_DATABASE_URL: postgresql+asyncpg://waveform:${POSTGRES_PASSWORD:-waveform-local-postgres}@postgres:5432/waveform
+  WAVEFORM_REDIS_URL: redis://redis:6379/0
+  WAVEFORM_S3_ENDPOINT_URL: http://minio:9000
+  WAVEFORM_S3_REGION: us-east-1
+  WAVEFORM_S3_BUCKET: ${WAVEFORM_BUCKET:-waveform-media}
+  WAVEFORM_S3_ACCESS_KEY: ${MINIO_ROOT_USER:-waveform-local}
+  WAVEFORM_S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-waveform-local-object-storage}
+  WAVEFORM_CORS_ORIGINS: '["http://localhost:${WAVEFORM_PORT:-4173}","http://127.0.0.1:${WAVEFORM_PORT:-4173}","http://localhost:5173"]'
+  WAVEFORM_AUTO_SEED: 'true'
+  WAVEFORM_MEDIA_SIGNING_KEY: ${WAVEFORM_MEDIA_SIGNING_KEY:-waveform-local-media-signing-key-change-in-production}
+  WAVEFORM_JWT_SIGNING_KEY: ${WAVEFORM_JWT_SIGNING_KEY:-waveform-local-login-signing-key-change-in-production}
+  WAVEFORM_GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  WAVEFORM_GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+
+x-python-build: &python-build
+  context: .
+  dockerfile: apps/api/Dockerfile
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_USER: waveform
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-waveform-local-postgres}
+      POSTGRES_DB: waveform
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infra/postgres/001-vector.sql:/docker-entrypoint-initdb.d/001-vector.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U waveform -d waveform']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.2-bookworm
+    command: [redis-server, --appendonly, 'yes']
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  minio:
+    build:
+      context: .
+      dockerfile: infra/minio/Dockerfile
+    command: [server, /data, --console-address, ':9001']
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-waveform-local}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-waveform-local-object-storage}
+      # Community MinIO uses a server-wide allowlist, not PutBucketCors.
+      MINIO_API_CORS_ALLOW_ORIGIN: http://localhost:${WAVEFORM_PORT:-4173},http://127.0.0.1:${WAVEFORM_PORT:-4173},http://localhost:5173
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: [CMD, curl, -fsS, http://localhost:9000/minio/health/live]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  minio-init:
+    build:
+      <<: *python-build
+      target: api
+    environment: *app-environment
+    command: [python, /app/infra/minio/bootstrap.py]
+    depends_on:
+      minio:
+        condition: service_healthy
+    restart: 'no'
+
+  api:
+    build:
+      <<: *python-build
+      target: api
+    environment: *app-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    build:
+      <<: *python-build
+      target: worker
+    environment: *app-environment
+    depends_on:
+      api:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, arq, waveform_worker.settings.WorkerSettings, --check]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.28.1-alpine
+    ports:
+      - '127.0.0.1:${WAVEFORM_PORT:-4173}:80'
+    volumes:
+      - ./infra/nginx/gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      worker:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, http://127.0.0.1/healthz]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:

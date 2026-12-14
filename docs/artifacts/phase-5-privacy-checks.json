@@ -1,0 +1,8 @@
+{
+  "owner_scoped_delete": true,
+  "unauthenticated_delete_rejected": true,
+  "database_rows_removed": true,
+  "expired_mood_state_removed": true,
+  "stale_redis_state_not_restored": true,
+  "history_mood_metadata_redacted_without_deleting_playback": true
+}

@@ -1,0 +1,8 @@
+{
+  "disposable_cache_restarted_empty": true,
+  "database_queue_and_library_preserved": true,
+  "outage_ranking_and_local_limits": true,
+  "worker_optional_readiness": true,
+  "operator_reconstructed_and_verified_12_tracks": true,
+  "existing_redis_flushed": false
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": "desktop",
+    "width": 1440,
+    "playback": {
+      "time": 0.538787,
+      "duration": 24.02133,
+      "paused": false
+    },
+    "seek_to_12s": true,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "concept_pages_present": false
+  },
+  {
+    "viewport": "mobile",
+    "width": 390,
+    "playback": {
+      "time": 0.544473,
+      "duration": 24.02133,
+      "paused": false
+    },
+    "seek_to_12s": true,
+    "horizontal_overflow": false,
+    "page_errors": [],
+    "concept_pages_present": false
+  }
+]

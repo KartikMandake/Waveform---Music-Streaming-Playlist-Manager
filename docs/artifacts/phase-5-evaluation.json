@@ -1,0 +1,140 @@
+{
+  "dataset": "nine fixed synthetic queries; hand-labeled generated catalog; cold-start profile; no playback history",
+  "limitations": "Labels were authored with knowledge of catalog and parser. This is a reproducible smoke evaluation, not independent human relevance or a production-quality benchmark. Popularity can change with demo usage.",
+  "mean_precision_at_3": 0.7777777777777778,
+  "rows": [
+    {
+      "query": "calming peaceful meditation",
+      "relevant_labels": [
+        "After the Rain",
+        "Blue Hour",
+        "Slow Bloom",
+        "Still Water"
+      ],
+      "top_3": [
+        "After the Rain",
+        "Still Water",
+        "Paper Lanterns"
+      ],
+      "precision_at_3": 0.6666666666666666
+    },
+    {
+      "query": "sleep and relaxation",
+      "relevant_labels": [
+        "After the Rain",
+        "Blue Hour",
+        "Slow Bloom",
+        "Still Water"
+      ],
+      "top_3": [
+        "After the Rain",
+        "Still Water",
+        "Paper Lanterns"
+      ],
+      "precision_at_3": 0.6666666666666666
+    },
+    {
+      "query": "gym workout motivation",
+      "relevant_labels": [
+        "Neon Current",
+        "Night Runner",
+        "Pulse Forward",
+        "Violet Storm"
+      ],
+      "top_3": [
+        "Neon Current",
+        "Pulse Forward",
+        "Golden Motion"
+      ],
+      "precision_at_3": 0.6666666666666666
+    },
+    {
+      "query": "running exercise",
+      "relevant_labels": [
+        "Neon Current",
+        "Night Runner",
+        "Pulse Forward",
+        "Violet Storm"
+      ],
+      "top_3": [
+        "Neon Current",
+        "Pulse Forward",
+        "Golden Motion"
+      ],
+      "precision_at_3": 0.6666666666666666
+    },
+    {
+      "query": "happy upbeat party",
+      "relevant_labels": [
+        "Golden Motion",
+        "Neon Current",
+        "Open Sky",
+        "Pulse Forward"
+      ],
+      "top_3": [
+        "Neon Current",
+        "Open Sky",
+        "Golden Motion"
+      ],
+      "precision_at_3": 1.0
+    },
+    {
+      "query": "focus study coding",
+      "relevant_labels": [
+        "Distant Lights",
+        "Golden Motion",
+        "Open Sky",
+        "Paper Lanterns"
+      ],
+      "top_3": [
+        "Paper Lanterns",
+        "Distant Lights",
+        "Slow Bloom"
+      ],
+      "precision_at_3": 0.6666666666666666
+    },
+    {
+      "query": "rainy midnight drive",
+      "relevant_labels": [
+        "After the Rain",
+        "Blue Hour",
+        "Distant Lights",
+        "Paper Lanterns"
+      ],
+      "top_3": [
+        "After the Rain",
+        "Distant Lights",
+        "Blue Hour"
+      ],
+      "precision_at_3": 1.0
+    },
+    {
+      "query": "sad melancholy music",
+      "relevant_labels": [
+        "After the Rain",
+        "Blue Hour",
+        "Still Water"
+      ],
+      "top_3": [
+        "After the Rain",
+        "Blue Hour",
+        "Still Water"
+      ],
+      "precision_at_3": 1.0
+    },
+    {
+      "query": "angry intense powerful",
+      "relevant_labels": [
+        "Night Runner",
+        "Pulse Forward",
+        "Violet Storm"
+      ],
+      "top_3": [
+        "Night Runner",
+        "Violet Storm",
+        "Neon Current"
+      ],
+      "precision_at_3": 0.6666666666666666
+    }
+  ]
+}

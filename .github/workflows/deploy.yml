@@ -1,0 +1,133 @@
+name: Validate and deploy Waveform
+"on":
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: waveform-${{ github.workflow }}-${{ github.ref }}
+  # Do not interrupt an in-progress deployment after triggering external services.
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: apps/api/requirements*.txt
+      - run: npm ci --prefix apps/web
+      - run: npm run lint --prefix apps/web
+      - run: npm audit --prefix apps/web --audit-level=high
+      - run: npm run build
+      - run: node scripts/check_listener_math.mjs
+      - run: python -m pip install -r apps/api/requirements-dev.txt
+      - run: python scripts/validate_blueprint.py
+      - run: python -m compileall -q apps/api/waveform apps/worker/waveform_worker scripts
+      - run: python -m pytest apps/api -q
+      - uses: docker/setup-buildx-action@v3
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/api/Dockerfile
+          target: api
+          tags: waveform-api:latest
+          load: true
+          cache-from: type=gha,scope=waveform-api
+          cache-to: type=gha,mode=max,scope=waveform-api
+      - name: Build and start local stack
+        run: docker compose up -d --build --wait --wait-timeout 300
+      - name: Wait for original catalog
+        run: docker compose exec -T api python -m waveform.seed --wait --timeout 600
+      - name: Audit the built API runtime
+        run: python scripts/audit_runtime.py
+      - name: Real service integration and media checks
+        env:
+          WAVEFORM_INTEGRATION_URL: http://127.0.0.1:4173/api
+        run: |
+          python -m pytest apps/api -q
+          python scripts/check_phase2.py
+          python scripts/check_phase3.py --resilience
+          python scripts/check_phase5_privacy.py
+          python scripts/check_redis_reset.py
+      - name: Install browser test runtime
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chrome
+      - name: Browser release checks
+        run: |
+          python scripts/check_phase4_browser.py
+          python scripts/check_phase4_player.py
+          python scripts/check_phase5_browser.py
+          python scripts/check_identity_browser.py
+          python scripts/check_presigned_browser.py
+      - name: Verify clean offline startup and 512 MB serving
+        run: |
+          python scripts/check_clean_start.py
+          python scripts/check_api_memory.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-checks
+          path: |
+            docs/artifacts/*checks.json
+            docs/artifacts/*audit.json
+            docs/artifacts/phase-5-*.png
+      - name: Stop isolated CI stack
+        if: always()
+        run: docker compose down
+
+  deploy:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install httpx==0.28.1 playwright
+          python -m playwright install --with-deps chrome
+      - name: Validate live smoke configuration before triggering a deploy
+        env:
+          WAVEFORM_SMOKE_API_URL: ${{ vars.WAVEFORM_API_URL }}
+          WAVEFORM_SMOKE_WEB_URL: ${{ vars.WAVEFORM_WEB_URL }}
+          WAVEFORM_SMOKE_TOKEN: ${{ secrets.WAVEFORM_SMOKE_TOKEN }}
+        run: >-
+          python -c "import os; from urllib.parse import urlsplit;
+          assert os.environ['WAVEFORM_SMOKE_TOKEN'], 'A real dedicated test-account session is required before release';
+          assert all(urlsplit(os.environ[key]).scheme == 'https' and urlsplit(os.environ[key]).netloc for key in ('WAVEFORM_SMOKE_API_URL','WAVEFORM_SMOKE_WEB_URL')), 'Set the actual HTTPS service origins before release'"
+      - name: Deploy the exact validated commit and wait for both services
+        env:
+          RENDER_API_DEPLOY_HOOK: ${{ secrets.RENDER_API_DEPLOY_HOOK }}
+          RENDER_WEB_DEPLOY_HOOK: ${{ secrets.RENDER_WEB_DEPLOY_HOOK }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_API_SERVICE_ID: ${{ vars.RENDER_API_SERVICE_ID }}
+          RENDER_WEB_SERVICE_ID: ${{ vars.RENDER_WEB_SERVICE_ID }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: python scripts/deploy_render.py
+      - name: Smoke-test the live API and signed HLS URLs
+        env:
+          WAVEFORM_SMOKE_API_URL: ${{ vars.WAVEFORM_API_URL }}
+          WAVEFORM_SMOKE_WEB_URL: ${{ vars.WAVEFORM_WEB_URL }}
+          WAVEFORM_SMOKE_TOKEN: ${{ secrets.WAVEFORM_SMOKE_TOKEN }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: python scripts/smoke_live.py --browser

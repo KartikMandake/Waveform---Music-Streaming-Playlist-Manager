@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/__pycache__
+**/.venv
+**/.pytest_cache
+**/*.egg-info
+backend
+.legacy-media
+.cache
+realtime-spotify-clone-master*
+docs/artifacts

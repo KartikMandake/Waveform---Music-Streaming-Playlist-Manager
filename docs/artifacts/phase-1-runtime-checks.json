@@ -1,0 +1,70 @@
+{
+  "base_url": "http://localhost:4173",
+  "readiness": {
+    "status": "ready",
+    "checks": {
+      "postgres": {
+        "status": "ok",
+        "detail": "Postgres connected; pgvector 0.8.1"
+      },
+      "redis": {
+        "status": "ok",
+        "detail": "Redis responding"
+      },
+      "minio": {
+        "status": "ok",
+        "detail": "Private media bucket reachable"
+      },
+      "worker": {
+        "status": "ok",
+        "detail": "Arq worker heartbeat present"
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "web app served",
+      "status": "passed"
+    },
+    {
+      "check": "API live through nginx",
+      "status": "passed"
+    },
+    {
+      "check": "request ID returned",
+      "status": "passed"
+    },
+    {
+      "check": "Postgres, pgvector, Redis, MinIO and worker ready",
+      "status": "passed"
+    },
+    {
+      "check": "OpenAPI behind gateway",
+      "status": "passed"
+    },
+    {
+      "check": "Swagger UI served",
+      "status": "passed"
+    },
+    {
+      "check": "Arq broker-to-worker round trip",
+      "status": "passed"
+    },
+    {
+      "check": "private S3 objects, signed reads, and cleanup",
+      "status": "passed"
+    },
+    {
+      "check": "API liveness during Redis outage",
+      "status": "passed"
+    },
+    {
+      "check": "readiness detects Redis outage",
+      "status": "passed"
+    },
+    {
+      "check": "readiness recovers after Redis restart",
+      "status": "passed"
+    }
+  ]
+}

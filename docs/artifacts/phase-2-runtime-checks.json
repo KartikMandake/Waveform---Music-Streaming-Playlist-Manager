@@ -1,0 +1,316 @@
+{
+  "checks": [
+    {
+      "check": "twelve durable ingestion jobs ready",
+      "status": "passed"
+    },
+    {
+      "check": "twelve unique playable catalog records",
+      "status": "passed"
+    },
+    {
+      "check": "all tracks expose valid 96k/192k VOD HLS, segments, and artwork",
+      "status": "passed"
+    },
+    {
+      "check": "segment byte ranges support seeking",
+      "status": "passed"
+    },
+    {
+      "check": "unsigned and tampered media URLs are denied",
+      "status": "passed"
+    },
+    {
+      "check": "media token cannot access another track",
+      "status": "passed"
+    },
+    {
+      "check": "measured features and normalized 384-dimensional vectors persisted",
+      "status": "passed"
+    },
+    {
+      "check": "real pinned MiniLM inference works with runtime network blocked",
+      "status": "passed"
+    },
+    {
+      "check": "private bucket and expired stream URLs are denied",
+      "status": "passed"
+    },
+    {
+      "check": "FFmpeg decodes a complete signed HLS stream through the gateway",
+      "status": "passed"
+    },
+    {
+      "check": "repeat seed skips all ready tracks",
+      "status": "passed"
+    },
+    {
+      "check": "repeat seed preserves IDs, creation times, and vector metadata",
+      "status": "passed"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "bdad2d1b-5fee-52f8-90f2-a6f1db406802",
+      "title": "Still Water",
+      "created_at": "2026-12-14T11:06:13.062625+00:00",
+      "dimension": 384,
+      "norm": 0.9999999403953552,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09170849941715627,
+        "peak": 0.24951171875,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1624.2217193973124
+      },
+      "objects": 18
+    },
+    {
+      "id": "c12ac5b0-5377-575c-bbcb-9b65a863f0c9",
+      "title": "After the Rain",
+      "created_at": "2026-12-14T11:06:13.084275+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09178543818670261,
+        "peak": 0.25701904296875,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1612.994215080138
+      },
+      "objects": 18
+    },
+    {
+      "id": "a51c5d52-836e-558f-99f3-3eda933c0c3e",
+      "title": "Blue Hour",
+      "created_at": "2026-12-14T11:06:17.382917+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09189917378966321,
+        "peak": 0.257598876953125,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1595.1959924747416
+      },
+      "objects": 18
+    },
+    {
+      "id": "b51414ce-1ecf-529e-ba37-946fd5c43bb4",
+      "title": "Slow Bloom",
+      "created_at": "2026-12-14T11:06:17.091428+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09206500404528516,
+        "peak": 0.27362060546875,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1535.854057931546
+      },
+      "objects": 18
+    },
+    {
+      "id": "13c6f156-2335-5826-8617-f4abc7c78272",
+      "title": "Paper Lanterns",
+      "created_at": "2026-12-14T11:06:21.497238+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09232181093428048,
+        "peak": 0.290008544921875,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1514.5986990932515
+      },
+      "objects": 18
+    },
+    {
+      "id": "a546d539-6213-5fa5-bfc6-4bb549bf0828",
+      "title": "Distant Lights",
+      "created_at": "2026-12-14T11:06:21.871508+00:00",
+      "dimension": 384,
+      "norm": 0.9999999403953552,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09253092211305676,
+        "peak": 0.2835693359375,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1528.545029788333
+      },
+      "objects": 18
+    },
+    {
+      "id": "f716a47a-b111-5d13-8c87-3390c9c49d2b",
+      "title": "Open Sky",
+      "created_at": "2026-12-14T11:06:25.816657+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09297949578473032,
+        "peak": 0.295318603515625,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1608.6868286830263
+      },
+      "objects": 18
+    },
+    {
+      "id": "9af41c09-9296-59a9-8a8a-8f6020e13a3a",
+      "title": "Golden Motion",
+      "created_at": "2026-12-14T11:06:26.499067+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09348004304111794,
+        "peak": 0.326202392578125,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1564.3470009573487
+      },
+      "objects": 18
+    },
+    {
+      "id": "19e9ea3e-fe34-5955-a561-95016e8e33ca",
+      "title": "Neon Current",
+      "created_at": "2026-12-14T11:06:30.647986+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09423769858126937,
+        "peak": 0.3314208984375,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1547.7114840858628
+      },
+      "objects": 18
+    },
+    {
+      "id": "ef0d3aa8-debd-5e4a-ba08-18d8915fe662",
+      "title": "Night Runner",
+      "created_at": "2026-12-14T11:06:31.095947+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09491015309420296,
+        "peak": 0.3453369140625,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1555.3032951996674
+      },
+      "objects": 18
+    },
+    {
+      "id": "b4ce1393-010e-588a-9f64-57463271abdb",
+      "title": "Pulse Forward",
+      "created_at": "2026-12-14T11:06:34.727667+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09579323757527117,
+        "peak": 0.353973388671875,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1487.7999251112233
+      },
+      "objects": 18
+    },
+    {
+      "id": "f6ae85f8-2bec-5d38-891f-7d9b136ceb6c",
+      "title": "Violet Storm",
+      "created_at": "2026-12-14T11:06:35.112628+00:00",
+      "dimension": 384,
+      "norm": 1.0,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_version": "minilm-1110a243-quint8-avx2-mean-v1",
+      "duration_ms": 24000,
+      "features": {
+        "rms": 0.09620317811756866,
+        "peak": 0.358978271484375,
+        "channels": 2,
+        "bpm_source": "synthesis recipe",
+        "duration_ms": 24000,
+        "mood_source": "curated synthetic labels",
+        "sample_rate": 48000,
+        "spectral_centroid_hz": 1499.50344058586
+      },
+      "objects": 18
+    }
+  ],
+  "model_check": {
+    "shape": [
+      3,
+      384
+    ],
+    "identical_similarity": 1.0,
+    "different_similarity": 0.5107098817825317,
+    "nonconstant": true
+  },
+  "hls_segment_references": 168
+}

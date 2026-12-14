@@ -1,0 +1,15 @@
+{
+  "resume_at_8_seconds": true,
+  "quality_persists_reload": true,
+  "explicit_96_and_192_renditions": true,
+  "expired_media_403_recovers": true,
+  "media_requests": {
+    "stream": 5,
+    "rejected_manifest": 1,
+    "v96": 8
+  },
+  "previous_next_single_element": true,
+  "automatic_next_and_completion_event": true,
+  "expired_session_returns_to_profiles": true,
+  "page_errors": []
+}

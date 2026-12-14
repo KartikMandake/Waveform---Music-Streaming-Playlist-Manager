@@ -1,0 +1,1372 @@
+[
+  {
+    "original": ".gitignore",
+    "current": ".gitignore",
+    "status": "modified"
+  },
+  {
+    "original": "README.md",
+    "current": "README.md",
+    "status": "modified"
+  },
+  {
+    "original": "backend/.env.sample",
+    "current": "backend/.env.sample",
+    "status": "kept"
+  },
+  {
+    "original": "backend/.gitignore",
+    "current": "backend/.gitignore",
+    "status": "kept"
+  },
+  {
+    "original": "backend/package-lock.json",
+    "current": "backend/package-lock.json",
+    "status": "kept"
+  },
+  {
+    "original": "backend/package.json",
+    "current": "backend/package.json",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/admin.controller.js",
+    "current": "backend/src/controller/admin.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/album.controller.js",
+    "current": "backend/src/controller/album.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/auth.controller.js",
+    "current": "backend/src/controller/auth.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/song.controller.js",
+    "current": "backend/src/controller/song.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/stat.controller.js",
+    "current": "backend/src/controller/stat.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/controller/user.controller.js",
+    "current": "backend/src/controller/user.controller.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/index.js",
+    "current": "backend/src/index.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/lib/db.js",
+    "current": "backend/src/lib/db.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/lib/s3.js",
+    "current": "backend/src/lib/s3.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/lib/socket.js",
+    "current": "backend/src/lib/socket.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/middleware/auth.middleware.js",
+    "current": "backend/src/middleware/auth.middleware.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/models/album.model.js",
+    "current": "backend/src/models/album.model.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/models/message.model.js",
+    "current": "backend/src/models/message.model.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/models/song.model.js",
+    "current": "backend/src/models/song.model.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/models/user.model.js",
+    "current": "backend/src/models/user.model.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/admin.route.js",
+    "current": "backend/src/routes/admin.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/album.route.js",
+    "current": "backend/src/routes/album.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/auth.route.js",
+    "current": "backend/src/routes/auth.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/song.route.js",
+    "current": "backend/src/routes/song.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/stat.route.js",
+    "current": "backend/src/routes/stat.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/routes/user.route.js",
+    "current": "backend/src/routes/user.route.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/seeds/albums.js",
+    "current": "backend/src/seeds/albums.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/src/seeds/songs.js",
+    "current": "backend/src/seeds/songs.js",
+    "status": "kept"
+  },
+  {
+    "original": "backend/test/s3.test.js",
+    "current": "backend/test/s3.test.js",
+    "status": "kept"
+  },
+  {
+    "original": "docs/AWS_S3_SETUP.md",
+    "current": "docs/AWS_S3_SETUP.md",
+    "status": "modified"
+  },
+  {
+    "original": "docs/IMPLEMENTATION_PLAN.md",
+    "current": "docs/IMPLEMENTATION_PLAN.md",
+    "status": "modified"
+  },
+  {
+    "original": "docs/ORIGINAL_README.md",
+    "current": "docs/ORIGINAL_README.md",
+    "status": "kept"
+  },
+  {
+    "original": "docs/TASKS.md",
+    "current": "docs/TASKS.md",
+    "status": "modified"
+  },
+  {
+    "original": "frontend/.env.sample",
+    "current": "apps/web/.env.sample",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/.gitignore",
+    "current": "apps/web/.gitignore",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/README.md",
+    "current": "apps/web/README.md",
+    "status": "modified"
+  },
+  {
+    "original": "frontend/components.json",
+    "current": "apps/web/components.json",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/eslint.config.js",
+    "current": "apps/web/eslint.config.js",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/index.html",
+    "current": "apps/web/index.html",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/package-lock.json",
+    "current": "apps/web/package-lock.json",
+    "status": "modified"
+  },
+  {
+    "original": "frontend/package.json",
+    "current": "apps/web/package.json",
+    "status": "modified"
+  },
+  {
+    "original": "frontend/postcss.config.js",
+    "current": "apps/web/postcss.config.js",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/public/albums/1.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/albums/2.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/albums/3.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/albums/4.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/1.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/10.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/11.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/12.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/13.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/14.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/15.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/16.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/17.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/18.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/2.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/3.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/4.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/5.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/6.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/7.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/8.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/cover-images/9.jpg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/google.png",
+    "current": "apps/web/public/google.png",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/public/screenshot-for-readme.png",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/1.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/10.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/11.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/12.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/13.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/14.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/15.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/16.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/17.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/18.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/2.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/3.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/4.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/5.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/6.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/7.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/8.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/songs/9.mp3",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/spotify.png",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/vite.svg",
+    "current": "not served",
+    "status": "removed from served app; preserved locally"
+  },
+  {
+    "original": "frontend/public/waveform.svg",
+    "current": "apps/web/public/waveform.svg",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/App.tsx",
+    "current": "apps/web/src/App.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/LocalPreview.tsx",
+    "current": "\u2014",
+    "status": "removed"
+  },
+  {
+    "original": "frontend/src/components/SignInOAuthButtons.tsx",
+    "current": "apps/web/src/components/SignInOAuthButtons.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/Topbar.tsx",
+    "current": "apps/web/src/components/Topbar.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/skeletons/FeaturedGridSkeleton.tsx",
+    "current": "apps/web/src/components/skeletons/FeaturedGridSkeleton.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/skeletons/PlaylistSkeleton.tsx",
+    "current": "apps/web/src/components/skeletons/PlaylistSkeleton.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/skeletons/UsersListSkeleton.tsx",
+    "current": "apps/web/src/components/skeletons/UsersListSkeleton.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/avatar.tsx",
+    "current": "apps/web/src/components/ui/avatar.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/button.tsx",
+    "current": "apps/web/src/components/ui/button.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/card.tsx",
+    "current": "apps/web/src/components/ui/card.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/dialog.tsx",
+    "current": "apps/web/src/components/ui/dialog.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/input.tsx",
+    "current": "apps/web/src/components/ui/input.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/resizable.tsx",
+    "current": "apps/web/src/components/ui/resizable.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/scroll-area.tsx",
+    "current": "apps/web/src/components/ui/scroll-area.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/select.tsx",
+    "current": "apps/web/src/components/ui/select.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/slider.tsx",
+    "current": "apps/web/src/components/ui/slider.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/table.tsx",
+    "current": "apps/web/src/components/ui/table.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/components/ui/tabs.tsx",
+    "current": "apps/web/src/components/ui/tabs.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/index.css",
+    "current": "apps/web/src/index.css",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/layout/MainLayout.tsx",
+    "current": "apps/web/src/layout/MainLayout.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/layout/components/AudioPlayer.tsx",
+    "current": "apps/web/src/layout/components/AudioPlayer.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/layout/components/FriendsActivity.tsx",
+    "current": "apps/web/src/layout/components/FriendsActivity.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/layout/components/LeftSidebar.tsx",
+    "current": "apps/web/src/layout/components/LeftSidebar.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/layout/components/PlaybackControls.tsx",
+    "current": "apps/web/src/layout/components/PlaybackControls.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/lib/axios.ts",
+    "current": "apps/web/src/lib/axios.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/lib/utils.ts",
+    "current": "apps/web/src/lib/utils.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/main.tsx",
+    "current": "apps/web/src/main.tsx",
+    "status": "modified"
+  },
+  {
+    "original": "frontend/src/pages/404/NotFoundPage.tsx",
+    "current": "apps/web/src/pages/404/NotFoundPage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/AdminPage.tsx",
+    "current": "apps/web/src/pages/admin/AdminPage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/AddAlbumDialog.tsx",
+    "current": "apps/web/src/pages/admin/components/AddAlbumDialog.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/AddSongDialog.tsx",
+    "current": "apps/web/src/pages/admin/components/AddSongDialog.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/AlbumsTabContent.tsx",
+    "current": "apps/web/src/pages/admin/components/AlbumsTabContent.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/AlbumsTable.tsx",
+    "current": "apps/web/src/pages/admin/components/AlbumsTable.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/DashboardStats.tsx",
+    "current": "apps/web/src/pages/admin/components/DashboardStats.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/Header.tsx",
+    "current": "apps/web/src/pages/admin/components/Header.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/SongsTabContent.tsx",
+    "current": "apps/web/src/pages/admin/components/SongsTabContent.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/SongsTable.tsx",
+    "current": "apps/web/src/pages/admin/components/SongsTable.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/admin/components/StatsCard.tsx",
+    "current": "apps/web/src/pages/admin/components/StatsCard.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/album/AlbumPage.tsx",
+    "current": "apps/web/src/pages/album/AlbumPage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/auth-callback/AuthCallbackPage.tsx",
+    "current": "apps/web/src/pages/auth-callback/AuthCallbackPage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/chat/ChatPage.tsx",
+    "current": "apps/web/src/pages/chat/ChatPage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/chat/components/ChatHeader.tsx",
+    "current": "apps/web/src/pages/chat/components/ChatHeader.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/chat/components/MessageInput.tsx",
+    "current": "apps/web/src/pages/chat/components/MessageInput.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/chat/components/UsersList.tsx",
+    "current": "apps/web/src/pages/chat/components/UsersList.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/home/HomePage.tsx",
+    "current": "apps/web/src/pages/home/HomePage.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/home/components/FeaturedSection.tsx",
+    "current": "apps/web/src/pages/home/components/FeaturedSection.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/home/components/PlayButton.tsx",
+    "current": "apps/web/src/pages/home/components/PlayButton.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/home/components/SectionGrid.tsx",
+    "current": "apps/web/src/pages/home/components/SectionGrid.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/pages/home/components/SectionGridSkeleton.tsx",
+    "current": "apps/web/src/pages/home/components/SectionGridSkeleton.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/providers/AuthProvider.tsx",
+    "current": "apps/web/src/providers/AuthProvider.tsx",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/stores/useAuthStore.ts",
+    "current": "apps/web/src/stores/useAuthStore.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/stores/useChatStore.ts",
+    "current": "apps/web/src/stores/useChatStore.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/stores/useMusicStore.ts",
+    "current": "apps/web/src/stores/useMusicStore.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/stores/usePlayerStore.ts",
+    "current": "apps/web/src/stores/usePlayerStore.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/types/index.ts",
+    "current": "apps/web/src/types/index.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/src/vite-env.d.ts",
+    "current": "apps/web/src/vite-env.d.ts",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/tailwind.config.js",
+    "current": "apps/web/tailwind.config.js",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/tsconfig.app.json",
+    "current": "apps/web/tsconfig.app.json",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/tsconfig.json",
+    "current": "apps/web/tsconfig.json",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/tsconfig.node.json",
+    "current": "apps/web/tsconfig.node.json",
+    "status": "kept (moved)"
+  },
+  {
+    "original": "frontend/vite.config.ts",
+    "current": "apps/web/vite.config.ts",
+    "status": "modified"
+  },
+  {
+    "original": "package-lock.json",
+    "current": "package-lock.json",
+    "status": "kept"
+  },
+  {
+    "original": "package.json",
+    "current": "package.json",
+    "status": "modified"
+  },
+  {
+    "original": "\u2014",
+    "current": ".dockerignore",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": ".env.example",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": ".gitattributes",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "Makefile",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/.env.example",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/Dockerfile",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/alembic.ini",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/alembic/README.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/alembic/env.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/alembic/versions/0001_catalog_ingestion.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/alembic/versions/0002_user_features.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/pyproject.toml",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/requirements-dev.txt",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/requirements-ml.txt",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/requirements.txt",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_bucket_bootstrap.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_health.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_phase2_audio.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_phase2_media.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_phase3_integration.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/tests/test_phase3_logic.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/auth/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/auth/demo.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/auth/models.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/auth/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/auth/security.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/bootstrap.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/ingestion.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/media.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/models.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/recipes.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/catalog/serialize.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/config.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/database.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/health.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/logging.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/rate_limit.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/resources.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/core/storage.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/history/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/history/models.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/history/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/history/service.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/library/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/library/models.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/library/playlists.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/library/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/main.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/mood/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/mood/models.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/mood/parser.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/mood/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/mood/service.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/recommend/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/recommend/embedding.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/recommend/rerank.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/recommend/router.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/recommend/service.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/api/waveform/seed.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/web/Dockerfile",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/web/src/CatalogApp.tsx",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/README.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/pyproject.toml",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/waveform_worker/__init__.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/waveform_worker/audio.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/waveform_worker/ingestion.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "apps/worker/waveform_worker/settings.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "backend/LEGACY.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "compose.yaml",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/BACKEND_API.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/CHANGELOG-FROM-CLONE.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/INGESTION.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/adr/0001-reuse-react-frontend.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/adr/0002-modular-api-and-worker.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/adr/0003-original-catalog-and-local-minilm.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/adr/0003-owned-data-and-recommendations.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/architecture.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/clone-baseline.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/docker-storage-migration.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-browser-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-desktop.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-file-manifest.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-mobile.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-report.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-runtime-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-1-services.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-browser-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-desktop-full.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-desktop.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-file-manifest.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-mobile-full.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-mobile.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-report.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-runtime-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-2-services.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-ann-plan.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-browser-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-desktop-full.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-desktop.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-file-manifest.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-mobile-full.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-mobile.png",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-report.md",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "docs/artifacts/phase-3-runtime-checks.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/docker-compose.yml",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/minio/Dockerfile",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/minio/bootstrap.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/models/download.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/models/manifest.json",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/nginx/gateway.conf",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/nginx/web.conf",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "infra/postgres/001-vector.sql",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/capture_phase1.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/capture_phase2.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/check_phase1.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/check_phase2.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/check_phase3.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/check_phase3_ann.py",
+    "status": "created"
+  },
+  {
+    "original": "\u2014",
+    "current": "scripts/update_provenance.py",
+    "status": "created"
+  }
+]

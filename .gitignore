@@ -8,3 +8,14 @@ dist/
 backend/tmp/
 /realtime-spotify-clone-master.zip
 /realtime-spotify-clone-master/
+.legacy-media/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ruff_cache/
+coverage/
+playwright-report/
+test-results/
+.cache/

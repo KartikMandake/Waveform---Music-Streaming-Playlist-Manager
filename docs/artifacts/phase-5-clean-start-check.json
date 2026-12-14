@@ -1,0 +1,9 @@
+{
+  "fresh_database_and_bucket": true,
+  "api_and_worker_external_network_disabled": true,
+  "no_remote_ai_key": true,
+  "tracks_ingested": 12,
+  "browser_audio_and_analyser": true,
+  "user_stack_modified": false,
+  "persistent_test_volumes_created": false
+}
