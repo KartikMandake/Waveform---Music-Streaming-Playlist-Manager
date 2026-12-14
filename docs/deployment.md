@@ -39,11 +39,11 @@ The API signs master and variant playlist capabilities and rewrites each segment
 
 ## 3. Configure Neon and the Render Blueprint
 
-Create or select a **Free** Neon project near Render Frankfurt, using PostgreSQL 16. In Neon Connect, turn **Connection pooling off** and copy the direct URL into ignored `.env.deploy` as `WAVEFORM_DATABASE_URL`; use the same URL in Render and `.env.cloud`. The hostname must not contain `-pooler`. Startup migrations and ingestion use session advisory locks, which transaction pooling cannot preserve. The API uses a small application-side pool (three connections plus two overflow).
+Create or select a **Free** Neon project near Render Frankfurt, using PostgreSQL 16 or newer (the supplied project runs PostgreSQL 18). In Neon Connect, turn **Connection pooling off** and copy the direct URL into ignored `.env.deploy` as `WAVEFORM_DATABASE_URL`; use the same URL in Render and `.env.cloud`. The hostname must not contain `-pooler`. Startup migrations and ingestion use session advisory locks, which transaction pooling cannot preserve. The API uses a small application-side pool (three connections plus two overflow).
 
 The database owner must be allowed to create `vector`; the initial Alembic migration enables it. Neon supports [pgvector](https://neon.com/docs/extensions/pgvector). Use a separate empty database for first deployment; never point migrations at unrelated application data. No automatic import from local PostgreSQL or MongoDB is performed.
 
-The default Neon URL includes `sslmode=require&channel_binding=require`. Our asyncpg adapter converts this to `ssl=verify-full`, checking the certificate and hostname, because asyncpg does not accept libpq's channel-binding option. This is Neon's documented alternative; local Compose URLs remain unchanged. [TLS guidance](https://neon.com/docs/connect/connect-securely), [direct connections and locks](https://neon.com/docs/connect/connection-pooling).
+The default Neon URL includes `sslmode=require&channel_binding=require`. Our asyncpg adapter converts this to an explicit verified-TLS context using operating-system CA roots, checking the certificate and hostname, because asyncpg does not accept libpq's channel-binding option. This is Neon's documented alternative; local Compose URLs remain unchanged. [TLS guidance](https://neon.com/docs/connect/connect-securely), [direct connections and locks](https://neon.com/docs/connect/connection-pooling).
 
 
 Create a Blueprint from `render.yaml` after the code is committed to the repository. Review the resource selections before applying: API `free`, Key Value `free`, static site; Neon is configured separately. No cloud worker is defined. Render resources use Frankfurt; choose a nearby Neon region to reduce latency.

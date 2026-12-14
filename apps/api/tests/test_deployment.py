@@ -1,4 +1,5 @@
 import json
+import ssl
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -108,21 +109,23 @@ def test_r2_segments_are_individually_signed_and_manifest_urls_use_api_origin(mo
         rewrite_playlist('../outside.ts', 'v96/index.m3u8', track, token, settings, claims)
 
 
-def test_provider_database_url_normalizes_driver_and_requires_verified_tls():
-    engine = database_engine('postgres://user:password@host.example/database?sslmode=require')
-    assert engine.url.drivername == 'postgresql+asyncpg'
-    assert engine.url.query['ssl'] == 'verify-full'
-    assert 'sslmode' not in engine.url.query
+def test_provider_database_url_normalizes_driver_and_requires_verified_tls(monkeypatch):
+    monkeypatch.setattr('waveform.core.engine.create_async_engine', lambda url, **kwargs: (url, kwargs))
+    url, options = database_engine('postgres://user:password@host.example/database?sslmode=require')
+    assert url.drivername == 'postgresql+asyncpg'
+    assert not url.query
+    assert options['connect_args']['ssl'].verify_mode == ssl.CERT_REQUIRED
+    assert options['connect_args']['ssl'].check_hostname
+    assert options['connect_args']['ssl'].cert_store_stats()['x509_ca'] > 0
 
 
-def test_neon_default_url_uses_verified_tls_without_libpq_only_options():
-    engine = database_engine('postgresql://user:password@ep-demo.eu-central-1.aws.neon.tech/database?sslmode=require&channel_binding=require')
-    assert engine.url.query == {'ssl': 'verify-full'}
-    # Exercise the dialect conversion so unsupported asyncpg kwargs cannot hide
-    # behind an engine that is only constructed, never connected.
-    _, options = engine.dialect.create_connect_args(engine.url)
-    assert options['ssl'] == 'verify-full'
-    assert 'channel_binding' not in options
+def test_neon_default_url_uses_verified_tls_without_libpq_only_options(monkeypatch):
+    monkeypatch.setattr('waveform.core.engine.create_async_engine', lambda url, **kwargs: (url, kwargs))
+    url, options = database_engine('postgresql://user:password@ep-demo.eu-central-1.aws.neon.tech/database?sslmode=require&channel_binding=require', connect_args={'timeout':10})
+    assert not url.query
+    assert options['connect_args']['ssl'].verify_mode == ssl.CERT_REQUIRED
+    assert options['connect_args']['ssl'].check_hostname
+    assert options['connect_args']['timeout'] == 10
 
 
 def test_neon_pooler_is_rejected_before_session_lock_migrations():
