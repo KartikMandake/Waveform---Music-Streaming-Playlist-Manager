@@ -20,6 +20,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from waveform.auth import models as auth_models  # noqa: F401
 from waveform.catalog.models import Track
 from waveform.core.config import get_settings
 from waveform.core.engine import database_engine
@@ -117,7 +118,7 @@ def load_candidates(zip_path: Path, per_genre: int):
     return selected
 
 
-async def run(zip_path: Path, per_genre: int) -> None:
+async def run(zip_path: Path, per_genre: int, fast_reuse: bool = False) -> None:
     settings = get_settings()
     storage = create_storage_client(settings)
     database = database_engine(settings.database_url.get_secret_value(), pool_size=3, max_overflow=2, connect_args={"timeout": 15})
@@ -153,7 +154,7 @@ async def run(zip_path: Path, per_genre: int) -> None:
                 async with AsyncSession(database) as session:
                     existing = await session.get(Track, track_uuid)
                 if existing and existing.generation_version == version:
-                    if await asyncio.to_thread(objects_present, storage, settings.s3_bucket, existing.ingestion_metadata.get("objects", [])):
+                    if fast_reuse or await asyncio.to_thread(objects_present, storage, settings.s3_bucket, existing.ingestion_metadata.get("objects", [])):
                         ingested.append((track_uuid, genre, valence, energy, title))
                         if idx % 15 == 0 or idx == len(candidates):
                             print(f"[{idx}/{len(candidates)}] Reused {title} - {artist}", flush=True)
@@ -255,5 +256,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--zip", type=Path, required=True)
     parser.add_argument("--per-genre", type=int, default=8)
+    parser.add_argument("--fast-reuse", action="store_true")
     args = parser.parse_args()
-    asyncio.run(run(args.zip, args.per_genre))
+    asyncio.run(run(args.zip, args.per_genre, args.fast_reuse))
