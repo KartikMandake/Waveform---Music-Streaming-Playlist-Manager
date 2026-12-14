@@ -12,16 +12,16 @@ flowchart LR
     API --> Identity
     API --> DB[(Neon Postgres and pgvector)]
     API --> Cache[(Render Key Value)]
-    API --> R2[(Private Cloudflare R2)]
-    Listener -->|Expiring signed segment URLs| R2
+    API --> S3[(Private AWS S3)]
+    Listener -->|Expiring signed segment URLs| S3
     Laptop[Laptop-only Arq operator] --> DB
     Laptop --> Cache
-    Laptop --> R2
+    Laptop --> S3
     CI[GitHub Actions validation] -->|Exact checked commit| Static
     CI -->|Exact checked commit| API
 ```
 
-The browser sends JSON/API requests to a build-time configured HTTPS API origin. The API returns absolute scoped playlist URLs and individually presigned R2 segment/artwork URLs. Strict API/R2 CORS and anonymous media loading preserve analyser access. Local defaults retain same-origin nginx `/api` routing and private MinIO proxy delivery.
+The browser sends JSON/API requests to a build-time configured HTTPS API origin. The API returns absolute scoped playlist URLs and individually presigned S3 segment/artwork URLs. Strict API/bucket CORS and anonymous media loading preserve analyser access. Local defaults retain same-origin nginx `/api` routing and private MinIO proxy delivery.
 
 OIDC code/PKCE exchange verifies the provider's RS256 token and issues a bounded app session. Inference is serialized per API process by default to preserve 512 MB headroom. Postgres owns all durable user state; Redis loss can degrade ranking/limits but cannot erase libraries or queues. The laptop operator reconstructs/verifies catalog jobs after queue loss without a hosted worker. Independent retention and internal spans do not introduce technical panels into the listener. See [deployment](deployment.md), [privacy](privacy.md) and [release evidence](artifacts/phase-5-report.md).
 

@@ -1,6 +1,6 @@
 # Deploy Waveform to Render
 
-The approved deployment architecture is a Render static frontend and Docker API, Neon PostgreSQL/pgvector, Render Key Value and private Cloudflare R2. Google OpenID Connect provides public sign-in. The worker runs only on your laptop. The Blueprint selects free Render resources and accepts an external Neon URL; it does not create a Render database. No paid resource is approved or automatically selected.
+The approved deployment architecture is a Render static frontend and Docker API, Neon PostgreSQL/pgvector, Render Key Value and private AWS S3. Google OpenID Connect provides public sign-in. The worker runs only on your laptop. The Blueprint selects free Render resources and accepts an external Neon URL; it does not create a Render database. No paid resource is approved or automatically selected.
 
 ## Local use stays unchanged
 
@@ -8,34 +8,39 @@ Run `docker compose up --build`, then open http://localhost:4173. The local gate
 
 ## 1. Prepare accounts and identity
 
-Use your GitHub repository, Render account and Cloudflare account. The Blueprint does not create Google OAuth credentials or an R2 bucket. Register a Google **Web application** OAuth client, or an equivalent RS256 OpenID Connect provider. Add the exact callback `https://YOUR-WEB.onrender.com/auth/callback`. Set up the consent screen and test users if the client is in testing mode. Request only `openid email`; no paid AI service is required.
+Use your GitHub repository, Render account, Neon project and existing AWS account. The Blueprint does not create Google OAuth credentials or an S3 bucket. Register a Google **Web application** OAuth client, or an equivalent RS256 OpenID Connect provider. Add the exact callback `https://YOUR-WEB.onrender.com/auth/callback` (and `http://localhost:4173/auth/callback` for local testing). Set up the consent screen and test users if the client is in testing mode. Request only `openid email`; no paid AI service is required.
 
 The browser uses a random state, nonce and S256 PKCE verifier in sessionStorage. The API exchanges the one-use code and validates signature, issuer, audience, expiry, nonce, authorized party and verified email. User IDs derive from issuer/subject; matching emails are never silently linked across providers or to local demo identities. Provider email collisions return a conflict for operator review. Local email-only login remains forbidden in public mode.
 
 [Google OIDC setup](https://developers.google.com/identity/openid-connect/openid-connect).
 
-For assisted provisioning, put `RENDER_API_KEY`, `WAVEFORM_DATABASE_URL` (Neon direct), `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `WAVEFORM_OIDC_CLIENT_ID` and `WAVEFORM_OIDC_CLIENT_SECRET` in ignored `.env.deploy`. This is an operator input file, not a frontend/build environment. Never paste credentials into chat or commit them. Cloudflare's management API token is separate from the S3 access-key pair used by the application. Scope management access to the intended R2 account; use bucket-scoped object credentials for runtime and ingestion. If R2 enrollment requests billing activation, obtain approval before enabling it.
+For assisted provisioning, `.env.deploy` (gitignored) stores `RENDER_API_KEY`, `WAVEFORM_DATABASE_URL` (Neon direct), `WAVEFORM_OIDC_CLIENT_ID` and `WAVEFORM_OIDC_CLIENT_SECRET`, plus AWS S3 configuration (`AWS_REGION`, `AWS_S3_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). This is an operator input file, not a frontend/build environment. Keep credentials out of chat and Git.
 
+## 2. Configure private AWS S3 storage
 
-## 2. Create private R2 storage
+The user declined R2 because enrollment requires payment details, and chose their existing AWS account for S3 instead of Backblaze B2. Create (or designate) a **private** S3 bucket with **Block all public access** enabled, preferably in a region near Render Frankfurt (such as `eu-central-1`) or matching your existing bucket region. Keep all objects private; never enable public bucket policies or ACLs.
 
-Create a Standard-class R2 bucket. Keep public bucket access disabled. Create a bucket-scoped Object Read credential for API serving and a separate read/write credential for laptop ingestion. Put actual keys only into Render secrets and ignored `.env.cloud`. Client IP filtering is optional: remove an empty Allow rule rather than entering a guessed CIDR. Leave the serving credential unfiltered because listeners fetch presigned objects directly. A separate laptop-only ingest credential can be restricted to your public IPv4 `/32` if desired. Never use a LAN IP for a public-IP filter. [Cloudflare token restrictions](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/). Use the S3 endpoint `https://ACCOUNT_ID.r2.cloudflarestorage.com` and region `auto`.
+Create scoped IAM credentials (or separate read-only serving and read/write ingest IAM users) restricted to the Waveform bucket (`arn:aws:s3:::YOUR-BUCKET` and `arn:aws:s3:::YOUR-BUCKET/*`):
+- Serving API key: `s3:ListBucket` (optional for readiness `HeadBucket`) and `s3:GetObject`.
+- Laptop ingest key: `s3:ListBucket`, `s3:GetObject`, `s3:PutObject`, and `s3:HeadObject` (plus `s3:DeleteObject` only if pruning).
 
-Set the bucket's CORS policy, replacing the origin with the exact frontend origin, without a trailing slash:
+Set an AWS Budgets zero-spend / low-threshold alert on your AWS account so unexpected traffic does not surprise you. Never place IAM keys in frontend configuration or Git.
+
+Set the bucket's S3 CORS policy with a credential allowed to configure that bucket, replacing the origin with the exact frontend origin, without a trailing slash:
 
 ```json
-[
-  {
+{
+  "CORSRules": [{
     "AllowedOrigins": ["https://YOUR-WEB.onrender.com"],
     "AllowedMethods": ["GET", "HEAD"],
     "AllowedHeaders": ["Range"],
     "ExposeHeaders": ["Accept-Ranges", "Content-Length", "Content-Range", "ETag"],
     "MaxAgeSeconds": 3600
-  }
-]
+  }]
+}
 ```
 
-The API signs master and variant playlist capabilities and rewrites each segment to a separate short-lived R2 presigned GET. Artwork also uses presigned GETs. The bucket remains private; signed URLs are bearer capabilities and must not enter logs, issue bodies or screenshots. The frontend audio element uses `crossOrigin="anonymous"` so decoded native-HLS audio can reach the Web Audio analyser. Expired media triggers fresh stream acquisition. R2 signatures use the S3 API hostname, not a custom domain. [Signed URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/), [CORS](https://developers.cloudflare.com/r2/buckets/cors/).
+The API signs master and variant playlist capabilities and rewrites each segment to a separate short-lived AWS S3 presigned GET URL. Artwork also uses presigned GETs. The bucket remains private; signed URLs are bearer capabilities and must not enter logs, issue bodies or screenshots. The frontend audio element uses `crossOrigin="anonymous"` so decoded native-HLS audio can reach the Web Audio analyser. Expired media triggers fresh stream acquisition. Leave `WAVEFORM_S3_ENDPOINT_URL` empty so `boto3` signs standard virtual-hosted HTTPS URLs (`https://YOUR-BUCKET.s3.YOUR-REGION.amazonaws.com/...`) without redirects. Configure CORS via the AWS Console (Permissions -> Cross-origin resource sharing) using the `CORSRules` array (`[ { "AllowedOrigins": ... } ]`) or via boto3 `put_bucket_cors(Bucket=..., CORSConfiguration=...)`.
 
 ## 3. Configure Neon and the Render Blueprint
 
@@ -61,8 +66,8 @@ API settings:
 | `WAVEFORM_API_ROOT_PATH` | Empty string; API routes are rooted at `/` on Render |
 | `WAVEFORM_FRONTEND_ORIGIN`, `WAVEFORM_PUBLIC_ORIGIN` | Exact `https://YOUR-WEB.onrender.com` |
 | `WAVEFORM_CORS_ORIGINS` | JSON array containing only that frontend origin |
-| `WAVEFORM_S3_ENDPOINT_URL`, `WAVEFORM_S3_REGION`, `WAVEFORM_S3_BUCKET` | R2 endpoint, `auto`, private bucket name |
-| `WAVEFORM_S3_ACCESS_KEY`, `WAVEFORM_S3_SECRET_KEY` | Bucket-scoped API read credential |
+| `WAVEFORM_S3_ENDPOINT_URL`, `WAVEFORM_S3_REGION`, `WAVEFORM_S3_BUCKET` | Empty string (standard AWS S3), matching AWS region, private S3 bucket name |
+| `WAVEFORM_S3_ACCESS_KEY`, `WAVEFORM_S3_SECRET_KEY` | Bucket-scoped AWS IAM access key ID and secret access key |
 | `WAVEFORM_JWT_SIGNING_KEY`, `WAVEFORM_MEDIA_SIGNING_KEY` | Independent random values; Blueprint generates them |
 | `WAVEFORM_OIDC_ISSUER` | `https://accounts.google.com`, or your exact configured issuer |
 | `WAVEFORM_OIDC_CLIENT_ID`, `WAVEFORM_OIDC_CLIENT_SECRET` | Registered OAuth client credentials |
@@ -80,7 +85,7 @@ The free-tier default runs Alembic in `python -m waveform.bootstrap` before bind
 
 If a paid API is explicitly approved later, set its pre-deploy command to `python -m alembic -c /app/apps/api/alembic.ini upgrade head`. The locked startup check is then a no-op when already current. Pre-deploy commands are not available on free web instances. Use additive, backwards-compatible schema changes while the previous API version can still serve traffic. [Render deployment lifecycle](https://render.com/docs/deploys), [Neon vector support](https://neon.com/docs/extensions/pgvector).
 
-For ingestion, add **only your laptop's current public IP /32** to the Render Key Value external connection allowlist. Put its external `rediss://` URL and the Neon direct TLS URL in ignored `.env.cloud`, along with the same cloud application settings from `.env.example` and the ingest read/write R2 credential. Neon Free does not require purchasing IP allowlisting; if you already use a tier with allowlisting, include the laptop and Render service outbound ranges. Never open Render Key Value to all IPs for convenience.
+For ingestion, add **only your laptop's current public IP /32** to the Render Key Value external connection allowlist. Put its external `rediss://` URL and the Neon direct TLS URL in ignored `.env.cloud`, along with the same cloud application settings from `.env.example` and the ingest read/write AWS S3 credential. Neon Free does not require purchasing IP allowlisting; if you already use a tier with allowlisting, include the laptop and Render service outbound ranges. Never open Render Key Value to all IPs for convenience.
 
 The single ingest/seed command builds or reuses the laptop image and runs the bounded operator task:
 
@@ -121,16 +126,16 @@ Install Python Playwright and Chrome first if using `--browser`. The script chec
 
 Run `python scripts/check_api_memory.py` with the local stack ready to measure the actual API image in a disposable 512 MiB container. It exercises cold/warm maximum-length mood input with four concurrent clients and records cgroup peak/OOM data in `docs/artifacts/phase-5-memory-check.json`. ONNX weights and embedding version are unchanged unless a representation migration is explicitly planned.
 
-Before a demo: check Neon compute/storage/transfer allowances; verify R2 objects/CORS; confirm OAuth redirect/test-user registration; renew the test session; warm the free API; verify twelve ready tracks; run live smoke/browser playback; check rate-limit behavior and recent error logs; save deployment IDs and tested SHA. Test denied/unsupported speech and OS reduced motion separately.
+Before a demo: check Neon compute/storage/transfer allowances; verify S3 objects/CORS and AWS usage/budget alerts; confirm OAuth redirect/test-user registration; renew the test session; warm the free API; verify twelve ready tracks; run live smoke/browser playback; check rate-limit behavior and recent error logs; save deployment IDs and tested SHA. Test denied/unsupported speech and OS reduced motion separately.
 
 ## Rollback and recovery
 
 Redeploy the last known-good API commit, then its compatible frontend commit, using the dashboard or exact-commit hooks. Verify `/healthz`, `/readyz`, login and playback again. Do not downgrade the database automatically: rolling back app code does not restore database state. Avoid destructive migrations; take a logical backup before schema/data changes and validate restoration into a separate database before relying on it. Neon Free has limited restore history; keep a logical export and validate restoration separately before relying on recovery. Use a direct connection for pg_dump/pg_restore. Never remove volumes, buckets or database rows as part of routine deployment.
 
-After Redis is emptied, serving falls back to authoritative PostgreSQL. Rerun the laptop ingestion command if broker jobs were lost; object checks and deterministic IDs prevent duplicate catalog records. If R2 objects are missing, the same operator command repairs them. An intentionally stopped laptop worker does not make the serving API unhealthy.
+After Redis is emptied, serving falls back to authoritative PostgreSQL. Rerun the laptop ingestion command if broker jobs were lost; object checks and deterministic IDs prevent duplicate catalog records. If S3 objects are missing, the same operator command repairs them. An intentionally stopped laptop worker does not make the serving API unhealthy.
 
 ## Costs and known limits
 
-As checked 2026-12-14: Neon Free includes 1 GB storage, 100 CU-hours and 5 GB public transfer per project monthly, and suspends compute after five idle minutes; free API sleeps after 15 idle minutes and shares 750 instance-hours/month. Free Key Value is volatile (25 MB/50 connections). Hobby includes 5 GB outbound and 500 pipeline minutes; overage is billed. R2 Standard includes 10 GB-month, 1M Class A and 10M Class B operations, with no egress fee. R2's documented storage price transition begins January 2027. See [the audited cost table](deployment-plan.md) and current [Render](https://render.com/pricing), [free-tier](https://render.com/docs/free) and [R2](https://developers.cloudflare.com/r2/pricing/) documentation before provisioning.
+As checked 2026-12-14: Neon Free includes 1 GB storage, 100 CU-hours and 5 GB public transfer per project monthly, and suspends compute after five idle minutes; free API sleeps after 15 idle minutes and shares 750 instance-hours/month. Free Key Value is volatile (25 MB/50 connections). Hobby includes 5 GB outbound and 500 pipeline minutes; overage is billed. AWS S3 usage depends on your existing AWS account plan: if outside the AWS Free Tier / 6-month Free plan, S3 Standard storage is billed per GB-month (~$0.023/GB-month in `us-east-1`) plus request charges and ~$0.09/GB internet egress (the 12-track catalog is ~10.9 MB total). Keep an AWS Budgets alert configured, and verify IAM bucket scoping before publishing. See [the audited cost table](deployment-plan.md) and current [Render](https://render.com/pricing), [free-tier](https://render.com/docs/free) and [AWS S3](https://aws.amazon.com/s3/pricing/) documentation before provisioning.
 
 Neon Free costs $0 within its allowances. Optional Neon Launch is usage-based at $0.106/CU-hour plus $0.35/GB-month storage; it has no fixed monthly total. A continuously active 0.25 CU compute for 730 hours with 1 GB storage is about $19.70/month before transfer, restore-history or other charges. [Neon plans](https://neon.com/docs/introduction/plans). A paid 512 MB API adds $7/month; paid 256 MB Key Value adds $10/month. All paid changes require separate approval. Identity-provider paid features, domains and AI-provider keys are optional and unprovisioned. Browser speech may use a vendor service and is not guaranteed offline. Twelve synthetic tracks and local memory checks do not establish production capacity. Render's free API CPU can make cold inference slower than local Docker. No cloud deployment is complete until its actual origins, accounts, secrets and live smoke results are recorded.

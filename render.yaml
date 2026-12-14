@@ -1,4 +1,4 @@
-# Neon Postgres is configured separately using a direct TLS connection URL.
+# Neon Postgres and private AWS S3 are configured separately.
 # Paid plans must be explicitly approved before changing these selections.
 services:
   - type: web
@@ -35,9 +35,9 @@ services:
       - key: WAVEFORM_MEDIA_DELIVERY
         value: presigned
       - key: WAVEFORM_S3_REGION
-        value: auto
-      - key: WAVEFORM_S3_ENDPOINT_URL
         sync: false
+      - key: WAVEFORM_S3_ENDPOINT_URL
+        value: ""
       - key: WAVEFORM_S3_BUCKET
         sync: false
       - key: WAVEFORM_S3_ACCESS_KEY

@@ -146,12 +146,28 @@ def test_public_configuration_rejects_wildcard_cors_and_local_storage():
         api_public_url='https://api.example', oidc_issuer='https://accounts.google.com', oidc_client_id='client',
         jwt_signing_key='a'*48, media_signing_key='b'*48, cors_origins=['https://web.example'], s3_endpoint_url='https://account.r2.cloudflarestorage.com')
     assert Settings(**values).environment == 'production'
+    aws_values = {**values, 's3_endpoint_url': '', 's3_region': 'eu-central-1', 's3_bucket': 'waveform-media'}
+    assert Settings(**aws_values).environment == 'production'
     with pytest.raises(ValidationError):
         Settings(**{**values, 'cors_origins':['*']})
     with pytest.raises(ValidationError):
         Settings(**{**values, 's3_endpoint_url':'http://minio:9000'})
     with pytest.raises(ValidationError):
+        Settings(**{**aws_values, 's3_bucket': ''})
+    with pytest.raises(ValidationError):
         Settings(**{**values, 'frontend_origin':'https://web.example/path'})
+
+
+def test_aws_s3_presigned_urls_work_without_custom_endpoint():
+    from waveform.core.storage import presigned_object
+    settings = Settings(s3_endpoint_url='', s3_region='eu-central-1', s3_bucket='waveform-media',
+        s3_access_key='AKIAEXAMPLE', s3_secret_key='secret-example')
+    url = presigned_object(settings, 'catalog/track/v96/segment_000.ts', 120)
+    parsed = urlsplit(url)
+    assert parsed.scheme == 'https'
+    assert parsed.netloc == 'waveform-media.s3.eu-central-1.amazonaws.com'
+    assert parsed.path == '/catalog/track/v96/segment_000.ts'
+    assert 'X-Amz-Signature=' in parsed.query
 
 
 @pytest.fixture

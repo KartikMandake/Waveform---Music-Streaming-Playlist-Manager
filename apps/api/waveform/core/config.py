@@ -68,8 +68,10 @@ class Settings(BaseSettings):
                     raise ValueError("Public frontend/API origins must be exact HTTPS origins without paths")
             if self.cors_origins != [self.frontend_origin]:
                 raise ValueError("Public CORS must allow only the configured frontend origin")
-            if not self.s3_endpoint_url or not self.s3_endpoint_url.startswith("https://"):
+            if self.s3_endpoint_url and not self.s3_endpoint_url.startswith("https://"):
                 raise ValueError("Public object storage requires HTTPS")
+            if not self.s3_bucket or not self.s3_region:
+                raise ValueError("Public object storage requires a bucket and region")
             if self.auto_seed:
                 raise ValueError("Run catalog ingestion explicitly before public deployment")
         return self

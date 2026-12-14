@@ -1,6 +1,6 @@
 # Waveform implementation plan
 
-Status: Phases 1–4 complete; Phase 5 local release validated with deployment code prepared. Live cloud activation remains dependent on account credentials and identity registration. The latest approved [deployment plan](deployment-plan.md) supersedes the earlier Neon/single-origin hosting notes below with Render static/API/Postgres/Key Value and private R2. Scope remains: no architecture/concept pages in the product.
+Status: Phases 1–4 complete; Phase 5 local release validated with deployment code prepared. Live cloud activation remains dependent on account credentials and identity registration. The latest approved [deployment plan](deployment-plan.md) supersedes the earlier Neon/single-origin hosting notes below with Render static/API/Key Value, Neon Postgres, Google OIDC and private AWS S3. Scope remains: no architecture/concept pages in the product.
 
 ## Hosting budget update
 

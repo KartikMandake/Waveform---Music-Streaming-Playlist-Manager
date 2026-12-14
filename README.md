@@ -2,7 +2,7 @@
 
 A local prototype of a mood-driven music player, adapted from an existing React music app. The product name stays **Waveform**.
 
-**Current checkpoint: Phase 5 local release validated; cloud activation pending account configuration.** The listener includes Home/Search/Library, playlists, mood playback, an audio-reactive WebGL aurora, reduced-motion/CSS fallbacks, opt-in browser speech, privacy controls and HLS expiry recovery. Render/R2 deployment configuration and GitHub Actions are included. Public OpenID Connect sign-in is implemented; its real provider registration and live cloud smoke checks remain required. The listener app has no architecture or concept pages.
+**Current checkpoint: Phase 5 local release validated; cloud activation pending account configuration.** The listener includes Home/Search/Library, playlists, mood playback, an audio-reactive WebGL aurora, reduced-motion/CSS fallbacks, opt-in browser speech, privacy controls and HLS expiry recovery. Render/AWS S3 deployment configuration and GitHub Actions are included. Public OpenID Connect sign-in is implemented; its real provider registration and live cloud smoke checks remain required. The listener app has no architecture or concept pages.
 
 ## Start locally
 
@@ -20,7 +20,7 @@ Stop with **Ctrl+C**, or `docker compose down` after running detached. Named vol
 
 Optional settings are listed in [.env.example](.env.example). For another port in PowerShell, set `$env:WAVEFORM_PORT=4174` before starting Compose. Example credentials are local-only defaults.
 
-**Hosting:** local PostgreSQL has no hosting subscription. The approved cloud target is Render static/API/Key Value, Neon Postgres and private Cloudflare R2, with laptop-only ingestion. The Blueprint selects free Render resources; Neon Free has monthly compute, storage and transfer limits. No cloud service has been created. See [deployment setup and rollback](docs/deployment.md) and [audited costs](docs/deployment-plan.md) before provisioning.
+**Hosting:** local PostgreSQL has no hosting subscription. The approved cloud target is Render static/API/Key Value, Neon Postgres and private AWS S3, with laptop-only ingestion. The Blueprint selects free Render resources; Neon Free has monthly compute, storage and transfer limits, and AWS S3 follows your AWS account's Free Plan / standard S3 pricing. No Render service has been created. See [deployment setup and rollback](docs/deployment.md) and [audited costs](docs/deployment-plan.md) before provisioning.
 
 ## Repository
 
