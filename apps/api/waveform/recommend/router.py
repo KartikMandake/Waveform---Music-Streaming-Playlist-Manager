@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from waveform.auth.models import User
@@ -71,7 +71,7 @@ async def home(request: Request, user: User = Depends(current_user)):
     recent = await recent_response(resources,user)
     async with AsyncSession(resources.database) as session:
         saved_count = await session.scalar(select(func.count()).select_from(UserTrack).where(UserTrack.user_id==user.id))
-        playlists = (await session.execute(select(Playlist,func.count(PlaylistTrack.track_id)).outerjoin(PlaylistTrack,PlaylistTrack.playlist_id==Playlist.id).where(Playlist.user_id==user.id).group_by(Playlist.id).order_by(Playlist.updated_at.desc()).limit(4))).all()
+        playlists = (await session.execute(select(Playlist,func.count(PlaylistTrack.track_id)).outerjoin(PlaylistTrack,PlaylistTrack.playlist_id==Playlist.id).where(or_(Playlist.user_id==user.id,Playlist.is_curated.is_(True))).group_by(Playlist.id).order_by(Playlist.is_curated.asc(),Playlist.updated_at.desc()).limit(8))).all()
     last = user.current_aura_state
     try:
         cached = await resources.redis.get(f"user:{user.id}:queue")

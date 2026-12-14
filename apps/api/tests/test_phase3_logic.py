@@ -151,6 +151,25 @@ def test_playlist_validation_and_event_fingerprints_protect_retries():
 
 
 @pytest.mark.asyncio
+async def test_curated_playlist_read_allows_shared_while_mutations_require_ownership():
+    from waveform.library.playlists import owned
+    owner_id, other_id, curated_id = uuid4(), uuid4(), uuid4()
+    curated = SimpleNamespace(id=curated_id, user_id=None, is_curated=True)
+
+    class FakeSession:
+        def __init__(self, result):
+            self.result = result
+        async def scalar(self, statement):
+            return self.result
+
+    assert await owned(FakeSession(curated), curated_id, other_id, allow_curated=True) is curated
+    with pytest.raises(HTTPException) as err:
+        await owned(FakeSession(None), curated_id, other_id, allow_curated=False)
+    assert err.value.status_code == 404
+    assert await owned(FakeSession(SimpleNamespace(id=curated_id, user_id=owner_id, is_curated=False)), curated_id, owner_id) is not None
+
+
+@pytest.mark.asyncio
 async def test_mood_inference_requires_consent_and_empty_input_uses_preferences():
     with pytest.raises(HTTPException) as error:
         await parse_input(MoodInput(text="calming"),None,None)

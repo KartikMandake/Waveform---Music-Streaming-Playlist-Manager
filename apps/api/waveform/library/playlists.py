@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field, StringConstraints, field_validator
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from waveform.auth.models import User
@@ -37,8 +37,9 @@ class TrackIds(BaseModel):
         return value
 
 
-async def owned(session, playlist_id, user_id, lock=False):
-    statement = select(Playlist).where(Playlist.id == playlist_id, Playlist.user_id == user_id)
+async def owned(session, playlist_id, user_id, lock=False, allow_curated=False):
+    filter_clause = or_(Playlist.user_id == user_id, Playlist.is_curated.is_(True)) if allow_curated else (Playlist.user_id == user_id)
+    statement = select(Playlist).where(Playlist.id == playlist_id, filter_clause)
     if lock:
         statement = statement.with_for_update()
     playlist = await session.scalar(statement)
@@ -48,12 +49,12 @@ async def owned(session, playlist_id, user_id, lock=False):
 
 
 def metadata(playlist, count):
-    return {"id": str(playlist.id), "name": playlist.name, "description": playlist.description, "track_count": count, "created_at": playlist.created_at, "updated_at": playlist.updated_at}
+    return {"id": str(playlist.id), "name": playlist.name, "description": playlist.description, "is_curated": bool(getattr(playlist, "is_curated", False)), "track_count": count, "created_at": playlist.created_at, "updated_at": playlist.updated_at}
 
 
 async def detail(resources, playlist_id, user_id):
     async with AsyncSession(resources.database) as session:
-        playlist = await owned(session, playlist_id, user_id)
+        playlist = await owned(session, playlist_id, user_id, allow_curated=True)
         records = (await session.execute(select(Track, PlaylistTrack.position).join(PlaylistTrack, PlaylistTrack.track_id == Track.id).where(PlaylistTrack.playlist_id == playlist.id).order_by(PlaylistTrack.position))).all()
     return {**metadata(playlist, len(records)), "tracks": [track_response(track, resources.settings, position=position) for track, position in records]}
 
@@ -73,7 +74,7 @@ async def replace_tracks(session, playlist, ids):
 @router.get("/playlists")
 async def playlists(request: Request, user: User = Depends(current_user)):
     async with AsyncSession(request.app.state.resources.database) as session:
-        records = (await session.execute(select(Playlist, func.count(PlaylistTrack.track_id)).outerjoin(PlaylistTrack, PlaylistTrack.playlist_id == Playlist.id).where(Playlist.user_id == user.id).group_by(Playlist.id).order_by(Playlist.updated_at.desc()))).all()
+        records = (await session.execute(select(Playlist, func.count(PlaylistTrack.track_id)).outerjoin(PlaylistTrack, PlaylistTrack.playlist_id == Playlist.id).where(or_(Playlist.user_id == user.id, Playlist.is_curated.is_(True))).group_by(Playlist.id).order_by(Playlist.is_curated.asc(), Playlist.updated_at.desc()))).all()
     return {"playlists": [metadata(playlist, count) for playlist, count in records]}
 
 
